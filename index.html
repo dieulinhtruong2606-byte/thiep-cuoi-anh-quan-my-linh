@@ -1066,6 +1066,12 @@
       width: 100%;
       height: 108%;
       z-index: 1;
+      opacity: 0.42;
+      transition: opacity 0.72s var(--ease-lux);
+    }
+    .screen-letter.is-letter-active .letter-bg-slot,
+    body.edit-mode .letter-bg-slot {
+      opacity: 1;
     }
     .letter-bg-slot img.slot-img {
       /* Blur/brightness/saturation pre-baked directly into image asset for zero runtime GPU filter cost */
@@ -1121,34 +1127,27 @@
 
     .letter-paper-card.reveal-up {
       opacity: 0;
-      transform: translate3d(0, 20px, 0) scale(0.98);
-      transition: opacity 1.05s var(--ease-lux), transform 1.05s var(--ease-lux);
+      transform: translate3d(0, 18px, 0) scale(0.98);
+      transition: opacity 0.62s var(--ease-lux), transform 0.62s var(--ease-lux);
     }
     .letter-paper-card.reveal-up.is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
     .letter-heading,
-    .letter-body,
+    .letter-body {
+      opacity: 1;
+      transform: none;
+    }
     .letter-signatures {
       opacity: 0;
       transform: translate3d(0, 12px, 0);
-      transition: opacity 0.95s var(--ease-lux), transform 0.95s var(--ease-lux);
-    }
-    .letter-paper-card.is-visible .letter-heading {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      transition-delay: 0.14s;
-    }
-    .letter-paper-card.is-visible .letter-body {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      transition-delay: 0.24s;
+      transition: opacity 0.8s var(--ease-lux), transform 0.8s var(--ease-lux);
     }
     .letter-paper-card.is-typed .letter-signatures {
       opacity: 1;
       transform: translate3d(0, 0, 0);
-      transition-delay: 0.05s;
+      transition-delay: 0.04s;
     }
     .tw-char {
       opacity: 0;
@@ -3781,8 +3780,8 @@
           const vTop = m.top - y;
           const vBottom = vTop + m.height;
           if (m.el === letterCard) {
-            /* Start letter typewriter only when card rises cleanly into reading view, never at Hero scrollY=0 */
-            if (y >= 40 && vTop < vh * 0.56 && vBottom > vh * 0.22) {
+            /* Trigger right when #screenLetter has entered ~1/3 of the viewport (never at Hero scrollY = 0) */
+            if (y >= 24 && vTop < vh * 0.74 && vBottom > vh * 0.12) {
               activateRevealTarget(m.el);
             }
           } else if (vTop < vh * 0.82 && vBottom > vh * 0.12) {
@@ -3948,7 +3947,9 @@
          ===================================================== */
       const countdownEnvStage = document.getElementById("countdownEnvStage");
       const dcHappeningEl = document.querySelector(".dc-happening");
+      const screenLetter = document.getElementById("screenLetter");
       const letterCard = document.querySelector(".letter-paper-card");
+      const letterHeading = document.querySelector(".letter-heading");
       const letterBody = document.querySelector(".letter-body");
       const albumHeader = document.querySelector(".album-header");
       const galleryIntroEl = document.querySelector(".gallery-intro");
@@ -3961,20 +3962,27 @@
         if (lockedHeight > 0) {
           el.style.minHeight = lockedHeight + "px";
         }
-        const rawText = el.textContent.replace(/\s+/g, " ").trim();
-        el.textContent = "";
         const spans = [];
         const frag = document.createDocumentFragment();
-        /* Word-by-word spans cut DOM nodes & scroll-time style recalcs by 4.5x while preserving Vietnamese kerning */
-        const words = rawText.split(" ");
-        for (let i = 0; i < words.length; i++) {
-          if (i > 0) frag.appendChild(document.createTextNode(" "));
-          const span = document.createElement("span");
-          span.className = "tw-char";
-          span.textContent = words[i];
-          frag.appendChild(span);
-          spans.push(span);
-        }
+        /* Preserve <br> line breaks while wrapping words into lightweight .tw-char spans */
+        Array.from(el.childNodes).forEach((node) => {
+          if (node.nodeType === 1 && node.tagName === "BR") {
+            frag.appendChild(document.createElement("br"));
+            return;
+          }
+          const segment = (node.textContent || "").replace(/\s+/g, " ").trim();
+          if (!segment) return;
+          const words = segment.split(" ");
+          for (let i = 0; i < words.length; i++) {
+            if (i > 0) frag.appendChild(document.createTextNode(" "));
+            const span = document.createElement("span");
+            span.className = "tw-char";
+            span.textContent = words[i];
+            frag.appendChild(span);
+            spans.push(span);
+          }
+        });
+        el.textContent = "";
         el.appendChild(frag);
         return { el, spans, caret: null, started: false };
       }
@@ -4017,6 +4025,7 @@
         window.requestAnimationFrame(tick);
       }
 
+      const letterHeadingTypeState = prepareTypewriter(letterHeading);
       const letterTypeState = prepareTypewriter(letterBody);
       const countdownTypeState = prepareTypewriter(dcHappeningEl);
       const galleryTypeState = prepareTypewriter(galleryIntroEl);
@@ -4033,11 +4042,19 @@
           });
         }
         if (target === letterCard) {
-          runTypewriter(letterTypeState, {
-            wordMs: 68,
-            punctMs: 165,
-            startDelay: 200,
-            onDone: () => letterCard.classList.add("is-typed")
+          if (screenLetter) screenLetter.classList.add("is-letter-active");
+          runTypewriter(letterHeadingTypeState, {
+            wordMs: 95,
+            punctMs: 130,
+            startDelay: 120,
+            onDone: () => {
+              runTypewriter(letterTypeState, {
+                wordMs: 64,
+                punctMs: 150,
+                startDelay: 80,
+                onDone: () => letterCard.classList.add("is-typed")
+              });
+            }
           });
         }
         if (target === albumHeader) {
@@ -4055,8 +4072,8 @@
         revealEls.forEach((el) => {
           const rect = el.getBoundingClientRect();
           if (el === letterCard) {
-            /* Never prematurely start letter typewriter while guest is still viewing Hero at scrollY = 0 */
-            if (window.scrollY >= 40 && rect.top < vh * 0.56 && rect.bottom > vh * 0.22) {
+            /* Trigger right when #screenLetter has entered ~1/3 of the screen, never at Hero scrollY = 0 */
+            if (window.scrollY >= 24 && rect.top < vh * 0.74 && rect.bottom > vh * 0.12) {
               activateRevealTarget(el);
             }
             return;
@@ -4090,12 +4107,12 @@
               const currentY = isAutoScrolling ? virtualScrollY : window.scrollY;
               const rect = entry.target.getBoundingClientRect();
               const vh = window.innerHeight || 800;
-              if (currentY >= 40 && rect.top < vh * 0.58) {
+              if (currentY >= 24 && rect.top < vh * 0.76) {
                 activateRevealTarget(entry.target);
               }
             });
           },
-          { threshold: [0.35, 0.5, 0.65], rootMargin: "0px 0px -10% 0px" }
+          { threshold: [0.18, 0.3, 0.45], rootMargin: "0px 0px -4% 0px" }
         );
         letterObserver.observe(letterCard);
       }
