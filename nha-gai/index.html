@@ -534,7 +534,7 @@
     }
 
     /* =========================================================
-       5. MÀN HÌNH 1 — MỞ THIỆP 4 CÁNH HOA NỔI & THIỆP THANK YOU (THEO VIDEO MẪU)
+       5. MÀN HÌNH 1 — MỞ THIỆP 4 CÁNH HOA NỔI TRỰC TIẾP VÀO ẢNH CƯỚI HERO
        ========================================================= */
     .screen-envelope {
       position: fixed;
@@ -552,16 +552,12 @@
       justify-content: center;
       overflow: hidden;
       opacity: 1;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.28s ease, opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .screen-envelope.is-fading-to-hero {
-      opacity: 0;
+    .screen-envelope.is-opening {
+      background: transparent;
       pointer-events: none;
-    }
-    .screen-envelope.is-fading-to-hero .env-thankyou-card {
-      opacity: 0;
-      transform: scale(1.03);
     }
 
     .screen-envelope.is-opened {
@@ -586,51 +582,6 @@
       perspective: 1650px;
       transform-style: preserve-3d;
       overflow: hidden;
-    }
-
-    /* ---- FIRST CARD INSIDE ENVELOPE: "Thank you / FOR CELEBRATING WITH US" ---- */
-    .env-thankyou-card {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0 9cqw 8cqw;
-      text-align: center;
-      background-color: #EFE8DE;
-      background-image:
-        radial-gradient(ellipse 75% 42% at 88% 8%, rgba(212, 195, 174, 0.56) 0%, rgba(212, 195, 174, 0.12) 55%, transparent 80%),
-        radial-gradient(ellipse 80% 45% at 12% 16%, rgba(226, 214, 198, 0.45) 0%, transparent 72%),
-        radial-gradient(ellipse 95% 46% at 50% 94%, rgba(196, 177, 157, 0.52) 0%, rgba(215, 199, 181, 0.18) 54%, transparent 82%),
-        radial-gradient(ellipse 65% 55% at 50% 48%, rgba(247, 243, 237, 0.82) 0%, rgba(238, 230, 219, 0.25) 75%, transparent 100%);
-      pointer-events: none;
-      transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ty-script {
-      font-family: 'WindSong', 'Pinyon Script', cursive;
-      font-size: 11.8cqw;
-      font-weight: 400;
-      line-height: 1.12;
-      color: #6B4D42;
-      margin-bottom: 4.2cqw;
-      letter-spacing: 0;
-    }
-
-    .ty-sub {
-      font-family: 'Cinzel', var(--font-serif);
-      font-size: 4.0cqw;
-      font-weight: 400;
-      letter-spacing: 0.17em;
-      text-transform: uppercase;
-      color: #776258;
-      line-height: 1.58;
-    }
-
-    .ty-sub--2 {
-      margin-top: 0.4cqw;
     }
 
     /* Randomized misty blur-to-sharp character reveal (60fps GPU-composited on mobile) */
@@ -2856,13 +2807,6 @@
          ==================================================== -->
     <section class="screen-envelope" id="screenEnvelope" aria-label="Màn hình mở phong bì thiệp cưới">
       <div class="env-aspect-stage">
-        <!-- First Card Inside Envelope ("Thank you / FOR CELEBRATING WITH US") -->
-        <div class="env-thankyou-card" id="envThankYouCard">
-          <p class="ty-script" id="tyScript">Thank you</p>
-          <p class="ty-sub" id="tySubLine1">FOR CELEBRATING</p>
-          <p class="ty-sub ty-sub--2" id="tySubLine2">WITH US</p>
-        </div>
-
         <!-- 4 Triangular 3D Embossed Ivory Floral Envelope Flaps -->
         <div class="env-flaps-layer">
           <!-- Top Flap -->
@@ -3642,11 +3586,6 @@
         });
       }
 
-      const thankYouMistSpans = prepareMistReveal([
-        document.getElementById("tyScript"),
-        document.getElementById("tySubLine1"),
-        document.getElementById("tySubLine2")
-      ]);
       const heroMistSpans = prepareMistReveal(
         Array.from(document.querySelectorAll("#screenHero [data-mist-text]"))
       );
@@ -3657,26 +3596,21 @@
         tryPlayMusic();
         predecodeImagesSequentially();
         screenEnvelope.classList.add("is-opening");
-        // 1) As flaps swing open quickly, dissolve in "Thank you / FOR CELEBRATING WITH US"
+        // 1) Reveal Hero Cover photo & couple names directly as the 4 flaps swing open
         setTimeout(() => {
-          triggerMistReveal(thankYouMistSpans, 850);
-        }, 280);
-        // 2) Fade out Thank You card smoothly while Hero Cover photo fades & blooms into view
-        setTimeout(() => {
-          screenEnvelope.classList.add("is-fading-to-hero");
           document.body.classList.remove("envelope-locked");
           screenHero.classList.add("is-revealed");
-          triggerMistReveal(heroMistSpans, 1150);
+          triggerMistReveal(heroMistSpans, 1100);
           checkVisibleSectionsNow();
-        }, 2350);
-        // 3) Hide envelope layer once fade-out completes
+        }, 160);
+        // 2) Hide envelope layer cleanly once all 4 flaps finish swinging away
         setTimeout(() => {
           screenEnvelope.classList.add("is-opened");
-        }, 3300);
-        // 4) Begin gentle GPU sub-pixel auto-scroll after Hero photo & names settle
+        }, 1150);
+        // 3) Begin gentle GPU sub-pixel auto-scroll after Hero photo & names settle
         setTimeout(() => {
           startAutoScroll();
-        }, 4850);
+        }, 2750);
       }
 
       /* Background sequential image pre-decoder so scrolling NEVER stalls waiting for lazy WebP decode */
