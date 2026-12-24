@@ -192,8 +192,7 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-      body:not(.edit-mode) .screen-hero.is-revealed.is-in-viewport .hero-photo-slot img.slot-img,
-      body:not(.edit-mode) .screen-just-married.is-in-viewport .jm-photo-slot img.slot-img {
+      body:not(.edit-mode) .screen-hero.is-revealed.is-in-viewport .hero-photo-slot img.slot-img {
         animation: subtleKenBurns 18s ease-in-out infinite alternate;
       }
     }
@@ -1731,7 +1730,7 @@
     .screen-just-married {
       position: relative;
       width: 100%;
-      aspect-ratio: 682 / 940;
+      aspect-ratio: 682 / 1024;
       container-type: inline-size;
       background-color: #2B241E;
       overflow: hidden;
@@ -1739,12 +1738,12 @@
 
     .jm-photo-slot {
       position: absolute;
-      inset: -4% 0;
+      inset: 0;
       width: 100%;
-      height: 108%;
+      height: 100%;
     }
     .jm-photo-slot img.slot-img {
-      object-position: 50% 62%;
+      object-position: 50% 50%;
     }
 
     .jm-gradient {
@@ -3781,7 +3780,12 @@
           if (m.el.classList.contains("is-visible")) continue;
           const vTop = m.top - y;
           const vBottom = vTop + m.height;
-          if (vTop < vh * 0.85 && vBottom > vh * 0.12) {
+          if (m.el === letterCard) {
+            /* Start letter typewriter only when card rises cleanly into reading view, never at Hero scrollY=0 */
+            if (y >= 40 && vTop < vh * 0.56 && vBottom > vh * 0.22) {
+              activateRevealTarget(m.el);
+            }
+          } else if (vTop < vh * 0.82 && vBottom > vh * 0.12) {
             activateRevealTarget(m.el);
           }
         }
@@ -4050,7 +4054,14 @@
         const vh = window.innerHeight || 800;
         revealEls.forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < vh * 0.86 && rect.bottom > vh * 0.12) {
+          if (el === letterCard) {
+            /* Never prematurely start letter typewriter while guest is still viewing Hero at scrollY = 0 */
+            if (window.scrollY >= 40 && rect.top < vh * 0.56 && rect.bottom > vh * 0.22) {
+              activateRevealTarget(el);
+            }
+            return;
+          }
+          if (rect.top < vh * 0.82 && rect.bottom > vh * 0.12) {
             activateRevealTarget(el);
           }
         });
@@ -4067,7 +4078,27 @@
         { threshold: 0.22, rootMargin: "0px 0px -6% 0px" }
       );
 
-      revealEls.forEach((el) => observer.observe(el));
+      revealEls.forEach((el) => {
+        if (el !== letterCard) observer.observe(el);
+      });
+      if (letterCard) {
+        const letterObserver = new IntersectionObserver(
+          (entries) => {
+            if (document.body.classList.contains("envelope-locked")) return;
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const currentY = isAutoScrolling ? virtualScrollY : window.scrollY;
+              const rect = entry.target.getBoundingClientRect();
+              const vh = window.innerHeight || 800;
+              if (currentY >= 40 && rect.top < vh * 0.58) {
+                activateRevealTarget(entry.target);
+              }
+            });
+          },
+          { threshold: [0.35, 0.5, 0.65], rootMargin: "0px 0px -10% 0px" }
+        );
+        letterObserver.observe(letterCard);
+      }
       if (countdownEnvStage) observer.observe(countdownEnvStage);
 
       /* =====================================================
@@ -4786,9 +4817,9 @@
         }
       }
 
-      /* Subtle Scroll Parallax (Desktop fine pointer only; disabled on touch mobile to keep 60fps native scroll) */
+      /* Subtle Scroll Parallax (Desktop fine pointer only; disabled on touch mobile & fixed Just Married frame) */
       const parallaxTargets = Array.from(
-        document.querySelectorAll(".hero-photo-slot, .letter-bg-slot, .jm-photo-slot, .rsvp-bg-slot")
+        document.querySelectorAll(".hero-photo-slot, .letter-bg-slot, .rsvp-bg-slot")
       );
       parallaxTargets.forEach((el) => el.classList.add("parallax-layer"));
 
