@@ -1,0 +1,4883 @@
+<!DOCTYPE html>
+<html lang="vi" data-shared-guest="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Thiệp Cưới Online | Mỹ Linh &amp; Anh Quân — 16.01.2027</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi ngày 16.01.2027 — Mỹ Linh &amp; Anh Quân." />
+
+  <!-- Open Graph Meta Tags (Zalo / Messenger / Facebook preview) -->
+  <meta property="og:title" content="Thiệp Cưới Online | Mỹ Linh &amp; Anh Quân" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi ngày 16.01.2027" />
+  <meta property="og:image" content="../wedding/hero-cover.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts (Full Vietnamese Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=WindSong:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================= */
+    :root {
+      --color-burgundy-dark: #531B24;
+      --color-burgundy-mid: #6A2931;
+      --color-taupe: #C6B7A2;
+      --color-beige-warm: #E7D8C3;
+      --color-cream: #F3ECE2;
+
+      --font-script: 'Pinyon Script', 'Alex Brush', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+      --monogram-mask: url("../assets/img_01.webp?h=63f72242");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #F3ECE2;
+      color: var(--color-burgundy-dark);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Main Mobile-First 480px Shell */
+    .invitation-app {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--color-cream);
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+    .invitation-app.is-auto-gliding {
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    @media (min-width: 500px) {
+      body {
+        background: radial-gradient(circle at top, #3D1219 0%, #24090D 60%, #170407 100%);
+      }
+      .invitation-app {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15), 0 24px 70px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* Fine Art Paper Grain Overlay (lightweight CSS warmth — zero SVG feTurbulence / mix-blend-mode GPU cost) */
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 252, 246, 0.55) 0%, transparent 62%),
+        radial-gradient(circle at 75% 80%, rgba(214, 198, 178, 0.32) 0%, transparent 65%);
+    }
+
+    /* Monogram Q&L Mask */
+    .monogram-ql {
+      display: inline-block;
+      background-color: currentColor;
+      -webkit-mask-image: var(--monogram-mask);
+      mask-image: var(--monogram-mask);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      flex-shrink: 0;
+    }
+
+    /* Shared Scroll Reveal Animations (GPU translate3d) */
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 1.15s var(--ease-lux), transform 1.15s var(--ease-lux);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translate3d(-28px, 0, 0);
+      transition: opacity 1.25s var(--ease-lux), transform 1.25s var(--ease-lux);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translate3d(28px, 0, 0);
+      transition: opacity 1.25s var(--ease-lux), transform 1.25s var(--ease-lux);
+    }
+    .reveal-left.is-visible,
+    .reveal-right.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Ambient Floating Light Canvas (Desktop only; disabled on touch mobile to keep 60-120fps native scroll) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.6s ease;
+    }
+    @media (pointer: coarse) {
+      #ambientCanvas {
+        display: none !important;
+      }
+    }
+    body.envelope-locked #ambientCanvas,
+    body.edit-mode #ambientCanvas {
+      opacity: 0;
+    }
+
+    /* Subtle Parallax & Ken Burns (Disabled automatically during edit-mode) */
+    .parallax-layer {
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .parallax-layer {
+        will-change: transform;
+      }
+    }
+    body.edit-mode .parallax-layer {
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    @keyframes subtleKenBurns {
+      0% {
+        transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(var(--zoom, 1));
+      }
+      100% {
+        transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(calc(var(--zoom, 1) * 1.018));
+      }
+    }
+    /* Section paint/layout isolation so animations never trigger full-page repaints */
+    .screen-hero,
+    .screen-letter,
+    .screen-countdown,
+    .screen-invitation,
+    .screen-just-married,
+    .screen-timeline,
+    .screen-calendar,
+    .screen-album,
+    .screen-rsvp {
+      contain: layout paint;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body:not(.edit-mode) .screen-hero.is-revealed.is-in-viewport .hero-photo-slot img.slot-img {
+        animation: subtleKenBurns 18s ease-in-out infinite alternate;
+      }
+    }
+
+    /* =========================================================
+       2. EDITABLE PHOTO SLOT SYSTEM
+       ========================================================= */
+    .editable-photo-slot {
+      position: relative;
+      overflow: hidden;
+      background-color: #dfd2c0;
+    }
+
+    .editable-photo-slot img.slot-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: center center;
+      transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(var(--zoom, 1));
+      transition: transform 0.12s ease-out;
+    }
+
+    body.edit-mode .editable-photo-slot {
+      outline: 2px dashed rgba(231, 216, 195, 0.92);
+      outline-offset: -3px;
+      cursor: grab;
+    }
+    body.edit-mode .editable-photo-slot.is-dragging {
+      cursor: grabbing;
+    }
+    body.edit-mode .editable-photo-slot.is-drag-over {
+      outline: 3px solid #f7d58b;
+      box-shadow: inset 0 0 0 9999px rgba(83, 27, 36, 0.28);
+    }
+    body.edit-mode .editable-photo-slot.is-selected {
+      outline: 2.5px solid #f7d58b;
+      box-shadow: 0 0 0 3px rgba(83, 27, 36, 0.35);
+    }
+
+    .slot-edit-badge {
+      display: none;
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 25;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(83, 27, 36, 0.86);
+      color: var(--color-cream);
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    body.edit-mode .slot-edit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .slot-drop-hint {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      background: rgba(83, 27, 36, 0.56);
+      color: var(--color-cream);
+      font-size: 0.78rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+    body.edit-mode .editable-photo-slot.is-drag-over .slot-drop-hint {
+      display: flex;
+    }
+
+    /* Floating Slot Controls (Zoom / Replace / Reset) */
+    .slot-controls-bar {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9500;
+      width: min(452px, calc(100vw - 24px));
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(34, 9, 13, 0.94);
+      border: 1px solid rgba(231, 216, 195, 0.28);
+      color: var(--color-cream);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-sans);
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.edit-mode .slot-controls-bar.is-active {
+      display: flex;
+    }
+
+    .slot-controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+    }
+    .slot-controls-title {
+      font-weight: 600;
+      color: var(--color-beige-warm);
+    }
+    .slot-controls-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slot-ctrl-btn {
+      border: 1px solid rgba(231, 216, 195, 0.35);
+      background: rgba(231, 216, 195, 0.12);
+      color: var(--color-cream);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.7rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .slot-ctrl-btn:hover {
+      background: rgba(231, 216, 195, 0.24);
+    }
+    .slot-ctrl-btn--primary {
+      background: var(--color-beige-warm);
+      color: var(--color-burgundy-dark);
+      border-color: var(--color-beige-warm);
+      font-weight: 600;
+    }
+    .slot-ctrl-btn--primary:hover {
+      background: var(--color-cream);
+    }
+
+    .slot-controls-zoom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+    .slot-controls-zoom input[type="range"] {
+      flex: 1;
+      accent-color: var(--color-beige-warm);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       3. EDITOR TOGGLE & TOOLBAR (Hidden in Guest / Shared View)
+       ========================================================= */
+    .editor-launcher-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 216, 195, 0.45);
+      background: rgba(83, 27, 36, 0.88);
+      color: var(--color-cream);
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .editor-launcher-btn:hover {
+      transform: translateY(-1px);
+      background: var(--color-burgundy-dark);
+    }
+
+    body.guest-view .editor-launcher-btn,
+    body.guest-view .editor-toolbar,
+    body.guest-view .slot-controls-bar {
+      display: none !important;
+    }
+
+    .editor-toolbar {
+      position: fixed;
+      top: 50px;
+      left: 12px;
+      z-index: 9550;
+      width: min(320px, calc(100vw - 24px));
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(34, 9, 13, 0.94);
+      border: 1px solid rgba(231, 216, 195, 0.28);
+      color: var(--color-cream);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+    body.edit-mode .editor-toolbar {
+      display: flex;
+    }
+
+    .editor-toolbar-desc {
+      color: var(--color-beige-warm);
+      line-height: 1.45;
+      font-size: 0.71rem;
+    }
+    .editor-toolbar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Toast Notification */
+    .app-toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 9999;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(34, 9, 13, 0.94);
+      color: var(--color-cream);
+      border: 1px solid rgba(231, 216, 195, 0.35);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      text-align: center;
+      max-width: min(420px, calc(100vw - 32px));
+    }
+    .app-toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================
+       4. FLOATING MUSIC TOGGLE BUTTON
+       ========================================================= */
+    .music-toggle-btn {
+      position: fixed;
+      bottom: 20px;
+      right: max(18px, calc(50vw - 220px));
+      z-index: 450;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(231, 216, 195, 0.65);
+      background: rgba(83, 27, 36, 0.88);
+      color: var(--color-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      transition: opacity 0.4s ease, transform 0.25s ease;
+    }
+    body.envelope-locked .music-toggle-btn,
+    body.envelope-locked .auto-scroll-btn,
+    body.edit-mode .auto-scroll-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Floating Auto-Scroll Control Button */
+    .auto-scroll-btn {
+      position: fixed;
+      bottom: 74px;
+      right: max(18px, calc(50vw - 220px));
+      z-index: 450;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(231, 216, 195, 0.65);
+      background: rgba(83, 27, 36, 0.88);
+      color: var(--color-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      transition: opacity 0.4s ease, transform 0.25s ease, border-color 0.3s ease;
+    }
+    .auto-scroll-btn:hover {
+      transform: scale(1.06);
+    }
+    .auto-scroll-btn.is-active {
+      border-color: var(--color-beige-warm);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(231, 216, 195, 0.18);
+    }
+    .auto-scroll-btn .icon-pause,
+    .auto-scroll-btn.is-active .icon-play {
+      display: none;
+    }
+    .auto-scroll-btn.is-active .icon-pause {
+      display: block;
+    }
+    .music-toggle-btn:hover {
+      transform: scale(1.06);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .music-toggle-btn.is-playing svg {
+        animation: spinSlow 4.5s linear infinite;
+      }
+    }
+    .music-toggle-btn.is-playing {
+      border-color: var(--color-beige-warm);
+    }
+    .music-toggle-btn .music-slash {
+      position: absolute;
+      width: 24px;
+      height: 1.8px;
+      background: var(--color-beige-warm);
+      transform: rotate(-45deg);
+      border-radius: 2px;
+      transition: opacity 0.2s ease;
+    }
+    .music-toggle-btn.is-playing .music-slash {
+      opacity: 0;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       5. MÀN HÌNH 1 — MỞ THIỆP 4 CÁNH HOA NỔI & THIỆP THANK YOU (THEO VIDEO MẪU)
+       ========================================================= */
+    .screen-envelope {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      z-index: 600;
+      background: #EBEBE8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-envelope.is-fading-to-hero {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .screen-envelope.is-fading-to-hero .env-thankyou-card {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+
+    .screen-envelope.is-opened {
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .screen-envelope.is-opened .env-tri-wrap {
+      will-change: auto;
+    }
+
+    /* Full-bleed aspect-locked stage so 4 diagonal flaps & gold wax seal align pixel-perfectly */
+    .env-aspect-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: max(100%, calc(100dvh * 675 / 1200));
+      aspect-ratio: 675 / 1200;
+      container-type: inline-size;
+      perspective: 1650px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    /* ---- FIRST CARD INSIDE ENVELOPE: "Thank you / FOR CELEBRATING WITH US" ---- */
+    .env-thankyou-card {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 9cqw 8cqw;
+      text-align: center;
+      background-color: #EFE8DE;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 88% 8%, rgba(212, 195, 174, 0.56) 0%, rgba(212, 195, 174, 0.12) 55%, transparent 80%),
+        radial-gradient(ellipse 80% 45% at 12% 16%, rgba(226, 214, 198, 0.45) 0%, transparent 72%),
+        radial-gradient(ellipse 95% 46% at 50% 94%, rgba(196, 177, 157, 0.52) 0%, rgba(215, 199, 181, 0.18) 54%, transparent 82%),
+        radial-gradient(ellipse 65% 55% at 50% 48%, rgba(247, 243, 237, 0.82) 0%, rgba(238, 230, 219, 0.25) 75%, transparent 100%);
+      pointer-events: none;
+      transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ty-script {
+      font-family: 'WindSong', 'Pinyon Script', cursive;
+      font-size: 11.8cqw;
+      font-weight: 400;
+      line-height: 1.12;
+      color: #6B4D42;
+      margin-bottom: 4.2cqw;
+      letter-spacing: 0;
+    }
+
+    .ty-sub {
+      font-family: 'Cinzel', var(--font-serif);
+      font-size: 4.0cqw;
+      font-weight: 400;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: #776258;
+      line-height: 1.58;
+    }
+
+    .ty-sub--2 {
+      margin-top: 0.4cqw;
+    }
+
+    /* Randomized misty blur-to-sharp character reveal (60fps GPU-composited on mobile) */
+    .mist-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 4px, 0) scale(1.05);
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mist-char {
+        filter: blur(6px);
+        transition:
+          opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mist-char.is-sharp {
+        filter: blur(0px);
+      }
+    }
+    .mist-char.is-mist-space {
+      width: 0.32em;
+    }
+    .mist-char.is-sharp {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ---- 4 TRIANGULAR 3D EMBOSSED FLORAL FLAPS ---- */
+    .env-flaps-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .env-tri-wrap {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .env-tri-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .env-tri-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .env-tri-bevel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Top triangle flap */
+    .env-tri-wrap--top {
+      z-index: 2;
+      transform-origin: center top;
+      transition:
+        transform 0.92s cubic-bezier(0.32, 0.08, 0.22, 1) 0.16s,
+        opacity 0.42s ease 0.72s;
+    }
+    .env-tri-wrap--top .env-tri-face {
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+    }
+    .screen-envelope.is-opening .env-tri-wrap--top {
+      transform: rotateX(118deg);
+      opacity: 0;
+    }
+
+    /* Bottom triangle flap */
+    .env-tri-wrap--bottom {
+      z-index: 2;
+      transform-origin: center bottom;
+      transition:
+        transform 0.92s cubic-bezier(0.32, 0.08, 0.22, 1) 0.16s,
+        opacity 0.42s ease 0.72s;
+    }
+    .env-tri-wrap--bottom .env-tri-face {
+      clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+    }
+    .screen-envelope.is-opening .env-tri-wrap--bottom {
+      transform: rotateX(-118deg);
+      opacity: 0;
+    }
+
+    /* Right triangle flap */
+    .env-tri-wrap--right {
+      z-index: 4;
+      transform-origin: right center;
+      transition:
+        transform 0.96s cubic-bezier(0.32, 0.06, 0.22, 1) 0.04s,
+        opacity 0.42s ease 0.68s;
+    }
+    .env-tri-wrap--right .env-tri-face {
+      clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+    }
+    .screen-envelope.is-opening .env-tri-wrap--right {
+      transform: rotateY(122deg);
+      opacity: 0;
+    }
+
+    /* Left triangle flap + ATTACHED Gold Rose Wax Seal swinging open left (matches reference video!) */
+    .env-tri-wrap--left {
+      z-index: 5;
+      transform-origin: left center;
+      transition:
+        transform 0.96s cubic-bezier(0.32, 0.06, 0.22, 1) 0.04s,
+        opacity 0.42s ease 0.68s;
+    }
+    .env-tri-wrap--left .env-tri-face {
+      clip-path: polygon(0 0, 0 100%, 50% 50%);
+    }
+    .screen-envelope.is-opening .env-tri-wrap--left {
+      transform: rotateY(-122deg);
+      opacity: 0;
+    }
+
+    /* Ultra-smooth GPU-composited flap opening on touch mobile (avoids heavy nested WebKit 3D mask stall) */
+    @media (pointer: coarse) {
+      .env-aspect-stage,
+      .env-flaps-layer {
+        perspective: 1100px;
+      }
+      .env-tri-wrap--top {
+        transition: transform 0.85s cubic-bezier(0.25, 0.1, 0.25, 1) 0.12s, opacity 0.38s ease 0.60s;
+      }
+      .screen-envelope.is-opening .env-tri-wrap--top {
+        transform: translate3d(0, -18%, 0) rotateX(82deg);
+        opacity: 0;
+      }
+      .env-tri-wrap--bottom {
+        transition: transform 0.85s cubic-bezier(0.25, 0.1, 0.25, 1) 0.12s, opacity 0.38s ease 0.60s;
+      }
+      .screen-envelope.is-opening .env-tri-wrap--bottom {
+        transform: translate3d(0, 18%, 0) rotateX(-82deg);
+        opacity: 0;
+      }
+      .env-tri-wrap--right {
+        transition: transform 0.90s cubic-bezier(0.25, 0.1, 0.25, 1) 0.03s, opacity 0.38s ease 0.58s;
+      }
+      .screen-envelope.is-opening .env-tri-wrap--right {
+        transform: translate3d(22%, 0, 0) rotateY(84deg);
+        opacity: 0;
+      }
+      .env-tri-wrap--left {
+        transition: transform 0.90s cubic-bezier(0.25, 0.1, 0.25, 1) 0.03s, opacity 0.38s ease 0.58s;
+      }
+      .screen-envelope.is-opening .env-tri-wrap--left {
+        transform: translate3d(-22%, 0, 0) rotateY(-84deg);
+        opacity: 0;
+      }
+    }
+
+    /* Round Embossed Gold Rose-Bouquet Wax Seal Mounted on Left Flap Apex */
+    .wax-seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateZ(4px);
+      width: 28.5%;
+      aspect-ratio: 214 / 222;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      z-index: 8;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.38s var(--ease-lux);
+    }
+    .wax-seal-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 184, 134, 0.78);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: goldSealPulse 2.6s ease-in-out infinite;
+    }
+    .screen-envelope.is-opening .wax-seal-btn {
+      pointer-events: none;
+    }
+    .screen-envelope.is-opening .wax-seal-btn::after {
+      opacity: 0;
+      animation: none;
+    }
+    .wax-seal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .wax-seal-img {
+        filter: drop-shadow(0 6px 14px rgba(84, 62, 34, 0.35));
+      }
+    }
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) translateZ(4px) scale(1.05);
+    }
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) translateZ(4px) scale(0.96);
+    }
+    @keyframes goldSealPulse {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.13); opacity: 0.12; }
+    }
+
+    .env-content {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .env-tap-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 8.5%;
+      transform: translateX(-50%);
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(248, 244, 238, 0.86);
+      border: 1px solid rgba(196, 175, 145, 0.72);
+      box-shadow: 0 8px 22px rgba(92, 72, 48, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-lux);
+    }
+    .screen-envelope.is-opening .env-tap-pill {
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+    }
+
+    .env-couple-names {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5C4038;
+    }
+
+    .env-tap-hint {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #826A5F;
+    }
+
+    /* =========================================================
+       6. MÀN HÌNH 2 — HERO COVER (THEO VIDEO MẪU: MIST KEM & CHỮ SERIF THANH)
+       ========================================================= */
+    .screen-hero {
+      position: relative;
+      width: 100%;
+      height: clamp(610px, 90svh, 740px);
+      overflow: hidden;
+      background: #EFE8DE;
+    }
+
+    .hero-photo-slot {
+      position: absolute;
+      inset: -2% 0;
+      width: 100%;
+      height: 104%;
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(1.045);
+      transition:
+        opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+    .screen-hero.is-revealed .hero-photo-slot,
+    body.edit-mode .hero-photo-slot {
+      opacity: 1;
+      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1);
+    }
+    .hero-photo-slot img.slot-img {
+      object-position: 30% 14%;
+    }
+
+    /* Soft dreamy ivory-cream bottom mist fade matching reference video */
+    .hero-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.95s ease 0.18s;
+      background:
+        linear-gradient(to bottom, rgba(239, 239, 236, 0.14) 0%, transparent 18%),
+        linear-gradient(
+          to top,
+          rgba(239, 239, 236, 0.98) 0%,
+          rgba(239, 239, 236, 0.92) 15%,
+          rgba(239, 239, 236, 0.62) 28%,
+          rgba(239, 239, 236, 0.16) 42%,
+          transparent 55%
+        );
+    }
+    .screen-hero.is-revealed .hero-gradient-overlay,
+    body.edit-mode .hero-gradient-overlay {
+      opacity: 1;
+    }
+
+    .hero-overlay-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      padding: 0 18px 26px;
+      text-align: center;
+      color: #4D302E;
+      pointer-events: none;
+    }
+
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: clamp(1.52rem, 6.2vw, 1.98rem);
+      font-weight: 400;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #4D302E;
+      line-height: 1.18;
+      white-space: nowrap;
+      text-shadow: 0 1px 14px rgba(245, 240, 232, 0.85);
+    }
+
+    .hero-amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.32em;
+      color: #7D5D55;
+      margin: 0 0.08em;
+      vertical-align: -0.04em;
+    }
+
+    .hero-date {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: #6B4F49;
+      margin-top: 8px;
+      text-shadow: 0 1px 10px rgba(245, 240, 232, 0.8);
+    }
+
+    .hero-scroll-cue {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(107, 79, 73, 0.78);
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.8s var(--ease-lux) 1.05s, transform 0.8s var(--ease-lux) 1.05s;
+    }
+    .screen-hero.is-revealed .hero-scroll-cue {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .screen-hero.is-revealed.is-in-viewport .hero-scroll-cue svg {
+      animation: chevronBob 2.2s ease-in-out infinite;
+    }
+    @keyframes chevronBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 5px, 0); }
+    }
+
+    /* =========================================================
+       7. MÀN HÌNH 3 — THIỆP CHỮ MỜI (GỬI NHỮNG NGƯỜI THÂN THƯƠNG)
+       ========================================================= */
+    .screen-letter {
+      position: relative;
+      padding: 46px 24px;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-burgundy-dark);
+      overflow: hidden;
+    }
+
+    .letter-bg-slot {
+      position: absolute;
+      inset: -4% 0;
+      width: 100%;
+      height: 108%;
+      z-index: 1;
+      opacity: 0.42;
+      transition: opacity 0.72s var(--ease-lux);
+    }
+    .screen-letter.is-letter-active .letter-bg-slot,
+    body.edit-mode .letter-bg-slot {
+      opacity: 1;
+    }
+    .letter-bg-slot img.slot-img {
+      /* Blur/brightness/saturation pre-baked directly into image asset for zero runtime GPU filter cost */
+      transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(calc(var(--zoom, 1) * 1.04));
+    }
+    .letter-bg-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(83, 27, 36, 0.45) 0%, rgba(56, 16, 22, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    /* Embossed Paper Stationery Card */
+    .letter-paper-card {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      min-height: 452px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: var(--color-cream);
+      background-image: linear-gradient(rgba(244, 244, 242, 0.22), rgba(244, 244, 242, 0.22)), url("../assets/img_02.webp?h=2f2c1a66");
+      background-size: cover;
+      background-position: center;
+      padding: 64px 28px 54px;
+      text-align: center;
+      color: var(--color-burgundy-dark);
+      box-shadow:
+        0 10px 26px rgba(24, 6, 10, 0.28),
+        inset 0 0 0 1px rgba(198, 183, 162, 0.35);
+      overflow: hidden;
+    }
+
+    .letter-emboss-floral {
+      display: none;
+    }
+    .letter-emboss-floral--top {
+      top: 0;
+      height: 110px;
+    }
+    .letter-emboss-floral--bottom {
+      bottom: 0;
+      height: 110px;
+      transform: rotate(180deg);
+    }
+
+    .letter-card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-paper-card.reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.98);
+      transition: opacity 0.62s var(--ease-lux), transform 0.62s var(--ease-lux);
+    }
+    .letter-paper-card.reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .letter-heading,
+    .letter-body {
+      opacity: 1;
+      transform: none;
+    }
+    .letter-signatures {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.8s var(--ease-lux), transform 0.8s var(--ease-lux);
+    }
+    .letter-paper-card.is-typed .letter-signatures {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.04s;
+    }
+    .tw-char {
+      opacity: 0;
+      transition: opacity 0.34s ease;
+    }
+    .tw-char.is-shown {
+      opacity: 1;
+    }
+    .tw-caret {
+      display: inline-block;
+      width: 0;
+      height: 1.05em;
+      border-left: 1.5px solid var(--color-burgundy-mid);
+      margin: 0;
+      vertical-align: -0.15em;
+      animation: twCaretBlink 0.75s steps(1) infinite;
+      transition: opacity 0.3s ease;
+    }
+    .tw-caret.is-done {
+      opacity: 0;
+      animation: none;
+    }
+    @keyframes twCaretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .letter-heading {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 24px;
+    }
+
+    .letter-body {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: #44161D;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 34px;
+      text-align: justify;
+    }
+
+    .letter-signatures {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 340px;
+      margin: 8px auto 0;
+    }
+
+    .letter-sign-name {
+      font-family: 'Alex Brush', var(--font-script);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--color-burgundy-mid);
+      white-space: nowrap;
+    }
+    .letter-sign-name:first-child {
+      text-align: right;
+      padding-right: 4px;
+    }
+    .letter-sign-name:last-child {
+      text-align: left;
+      margin-left: -4px;
+    }
+
+    .letter-sign-monogram {
+      width: 44px;
+      height: 36px;
+      margin: 0 -2px 0 6px;
+      color: var(--color-burgundy-dark);
+    }
+
+    /* =========================================================
+       8. MÀN HÌNH 4 — COUNTDOWN TRONG ẢNH GHÉP GIẤY XÉ TAY
+       ========================================================= */
+    .screen-countdown {
+      position: relative;
+      padding: 0;
+      background-color: #EFEAE3;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .countdown-envelope-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1200 / 1540;
+      container-type: inline-size;
+      overflow: hidden;
+    }
+
+    .cd-template-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Soft left-to-right cream masks unveiling the 2 quote sentences (100% GPU scaleX — zero clip-path repaint!) */
+    .cd-quote-veil {
+      position: absolute;
+      z-index: 2;
+      background: #F0E9DF;
+      pointer-events: none;
+      transform-origin: right center;
+      transform: scaleX(1) translateZ(0);
+      will-change: transform;
+    }
+    .cd-quote-veil--1 {
+      top: 8.8%;
+      height: 4.1%;
+      left: 12%;
+      right: 12%;
+      transition: transform 1.25s cubic-bezier(0.25, 0.1, 0.25, 1) 0.18s;
+    }
+    .cd-quote-veil--2 {
+      top: 13.0%;
+      height: 4.2%;
+      left: 8%;
+      right: 8%;
+      transition: transform 1.38s cubic-bezier(0.25, 0.1, 0.25, 1) 1.18s;
+    }
+    .cd-quote-veil--3 {
+      top: 18.8%;
+      height: 3.1%;
+      left: 14%;
+      right: 14%;
+      transition: transform 0.8s ease 2.25s;
+    }
+    .countdown-envelope-stage.is-open .cd-quote-veil {
+      transform: scaleX(0) translateZ(0);
+    }
+    body.edit-mode .cd-quote-veil {
+      display: none;
+    }
+
+    .cd-template-overlay {
+      position: absolute;
+      top: 22.9%;
+      left: 10%;
+      right: 10%;
+      z-index: 3;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s var(--ease-lux) 2.65s, transform 0.75s var(--ease-lux) 2.65s;
+    }
+    .countdown-envelope-stage.is-open .cd-template-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dc-happening {
+      font-family: var(--font-sans);
+      font-size: 2.35cqw;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #7D6A62;
+      margin-bottom: 2.4cqw;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2.4cqw;
+      font-family: var(--font-serif);
+      color: var(--color-burgundy-dark);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .cd-box {
+      min-width: 12.5cqw;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s var(--ease-lux), transform 0.65s var(--ease-lux);
+    }
+    .countdown-envelope-stage.is-open .cd-box {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .countdown-envelope-stage.is-open .cd-box:nth-of-type(1) { transition-delay: 3.40s; }
+    .countdown-envelope-stage.is-open .cd-box:nth-of-type(2) { transition-delay: 3.60s; }
+    .countdown-envelope-stage.is-open .cd-box:nth-of-type(3) { transition-delay: 3.80s; }
+    .countdown-envelope-stage.is-open .cd-box:nth-of-type(4) { transition-delay: 4.00s; }
+
+    @keyframes cdSecBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .cd-num.is-ticking {
+      animation: cdSecBounce 0.25s var(--ease-lux);
+    }
+    .cd-num {
+      display: block;
+      font-size: 8.6cqw;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .cd-unit {
+      display: block;
+      margin-top: 1.8cqw;
+      font-family: var(--font-sans);
+      font-size: 2.55cqw;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-mid);
+    }
+    .cd-colon {
+      font-size: 7.4cqw;
+      font-weight: 400;
+      line-height: 0.96;
+      color: #A8948A;
+    }
+
+    .countdown-status-msg {
+      margin-top: 2cqw;
+      font-size: 2.6cqw;
+      color: var(--color-burgundy-mid);
+      font-style: italic;
+    }
+
+    /* =========================================================
+       9. MÀN HÌNH 5 — THIỆP MỜI CHÍNH (KHUNG VÒM HOA NỔI & CHỮ LỒNG Q&L)
+       ========================================================= */
+    .screen-invitation {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 576 / 1024;
+      container-type: inline-size;
+      background-color: #ECECE9;
+      color: var(--color-burgundy-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .inv-arch-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .inv-arch-content {
+      position: absolute;
+      top: 18.0%;
+      bottom: 14.0%;
+      left: 7.5%;
+      right: 7.5%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 2-Column Families Separated by Vertical Line */
+    .families-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      align-items: stretch;
+      gap: 2cqw;
+    }
+
+    .families-vline {
+      width: 1px;
+      background: rgba(106, 41, 49, 0.34);
+      opacity: 0;
+      transform: scaleY(0.5);
+      transition: opacity 1.4s var(--ease-lux) 0.55s, transform 1.4s var(--ease-lux) 0.55s;
+    }
+
+    .family-col {
+      text-align: center;
+    }
+    .family-role,
+    .family-parent {
+      opacity: 0;
+    }
+    .family-col:first-child .family-role,
+    .family-col:first-child .family-parent {
+      transform: translate3d(-34px, 0, 0);
+    }
+    .family-col:last-child .family-role,
+    .family-col:last-child .family-parent {
+      transform: translate3d(34px, 0, 0);
+    }
+    .family-role {
+      font-family: var(--font-sans);
+      font-size: 2.90cqw;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 0.9cqw;
+      transition: opacity 1.35s var(--ease-lux) 0.25s, transform 1.35s var(--ease-lux) 0.25s;
+    }
+    .family-parent {
+      font-family: var(--font-sans);
+      font-size: 2.96cqw;
+      font-weight: 400;
+      line-height: 1.52;
+      white-space: nowrap;
+      color: var(--color-burgundy-mid);
+      transition: opacity 1.35s var(--ease-lux) 0.95s, transform 1.35s var(--ease-lux) 0.95s;
+    }
+    .family-col .family-parent:nth-of-type(3) {
+      transition-delay: 1.65s;
+    }
+    .inv-arch-content.is-visible .families-grid .family-role,
+    .inv-arch-content.is-visible .families-grid .family-parent {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .inv-arch-content.is-visible .families-vline {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .invite-lead {
+      font-family: var(--font-sans);
+      font-size: 2.85cqw;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      line-height: 1.58;
+      text-transform: uppercase;
+      color: var(--color-burgundy-mid);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.35s var(--ease-lux) 2.25s, transform 1.35s var(--ease-lux) 2.25s;
+    }
+    .inv-arch-content.is-visible .invite-lead {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pure Designed Q&L Monogram Centered Between Couple Names */
+    .invite-monogram-ql {
+      width: 13.5cqw;
+      height: 10.8cqw;
+      color: var(--color-burgundy-dark);
+      margin: 0.35cqw auto;
+      opacity: 0;
+      transform: scale(0.86);
+      transition: opacity 1.35s var(--ease-lux) 3.60s, transform 1.35s var(--ease-lux) 3.60s;
+    }
+    .inv-arch-content.is-visible .invite-monogram-ql {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Large Flowing Script Couple Names */
+    .invite-couple-script {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2cqw;
+      width: 100%;
+    }
+    .invite-script-name {
+      font-family: 'Alex Brush', var(--font-script);
+      font-size: 9.4cqw;
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--color-burgundy-dark);
+      opacity: 0;
+      transition: opacity 1.45s var(--ease-lux) 2.90s, transform 1.45s var(--ease-lux) 2.90s;
+    }
+    .invite-script-name--bride {
+      transform: translateX(-38px);
+    }
+    .invite-script-name--groom {
+      transform: translateX(38px);
+    }
+    .inv-arch-content.is-visible .invite-script-name {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .inv-arch-content.is-visible .invite-script-name--groom {
+      transition-delay: 4.10s;
+    }
+
+    .invite-timing-block {
+      width: 100%;
+    }
+    .invite-hosted-label {
+      font-family: var(--font-sans);
+      font-size: 2.38cqw;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-mid);
+      margin-bottom: 0.9cqw;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.0s var(--ease-lux) 4.65s, transform 1.0s var(--ease-lux) 4.65s;
+    }
+
+    .main-event-time {
+      font-family: var(--font-sans);
+      font-size: 3.25cqw;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 1.8cqw;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.0s var(--ease-lux) 5.15s, transform 1.0s var(--ease-lux) 5.15s;
+    }
+
+    .main-event-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3.4cqw;
+      font-family: var(--font-serif);
+      color: var(--color-burgundy-dark);
+      margin-bottom: 1.4cqw;
+    }
+    .date-side-pill {
+      font-family: var(--font-sans);
+      font-size: 2.55cqw;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 1cqw 0;
+      border-top: 1px solid rgba(83, 27, 36, 0.35);
+      border-bottom: 1px solid rgba(83, 27, 36, 0.35);
+      color: var(--color-burgundy-mid);
+      min-width: 19cqw;
+      opacity: 0;
+      transition: opacity 1.1s var(--ease-lux) 5.65s, transform 1.1s var(--ease-lux) 5.65s;
+    }
+    .date-side-pill--left {
+      transform: translateX(-28px);
+    }
+    .date-side-pill--right {
+      transform: translateX(28px);
+    }
+    .inv-arch-content.is-visible .invite-hosted-label,
+    .inv-arch-content.is-visible .main-event-time,
+    .inv-arch-content.is-visible .lunar-date,
+    .inv-arch-content.is-visible .venue-name,
+    .inv-arch-content.is-visible .venue-address {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .inv-arch-content.is-visible .date-side-pill {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .date-big-day {
+      font-size: 11.4cqw;
+      font-weight: 500;
+      line-height: 0.95;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--color-burgundy-dark);
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 1.1s var(--ease-lux) 5.80s, transform 1.1s var(--ease-lux) 5.80s;
+    }
+    .inv-arch-content.is-visible .date-big-day {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .lunar-date {
+      font-family: var(--font-sans);
+      font-size: 2.6cqw;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-burgundy-mid);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.0s var(--ease-lux) 6.35s, transform 1.0s var(--ease-lux) 6.35s;
+    }
+
+    .invite-venue-block {
+      width: 100%;
+    }
+    .venue-name {
+      font-family: var(--font-sans);
+      font-size: 3.4cqw;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 1.1cqw;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.0s var(--ease-lux) 6.85s, transform 1.0s var(--ease-lux) 6.85s;
+    }
+    .venue-address {
+      font-family: var(--font-sans);
+      font-size: 2.7cqw;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--color-burgundy-mid);
+      margin: 0 auto 3.2cqw;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.0s var(--ease-lux) 7.35s, transform 1.0s var(--ease-lux) 7.35s;
+    }
+
+    @keyframes mapBtnWiggle {
+      0%, 56%, 100% { transform: translateX(0) rotate(0deg); }
+      63% { transform: translateX(-2.5px) rotate(-1.6deg); }
+      70% { transform: translateX(2.5px) rotate(1.6deg); }
+      77% { transform: translateX(-1.8px) rotate(-1.1deg); }
+      84% { transform: translateX(1.4px) rotate(0.9deg); }
+      90% { transform: translateX(0) rotate(0deg); }
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5cqw;
+      padding: 2.3cqw 6.4cqw;
+      border-radius: 999px;
+      background-color: var(--color-burgundy-dark);
+      color: var(--color-cream);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 2.7cqw;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        background 0.25s ease,
+        opacity 0.95s var(--ease-lux) 7.85s,
+        transform 0.95s var(--ease-lux) 7.85s;
+    }
+    .inv-arch-content.is-visible .map-btn {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .screen-invitation.is-in-viewport .inv-arch-content.is-visible .map-btn {
+      animation: mapBtnWiggle 3.1s ease-in-out 8.9s infinite;
+    }
+    .map-btn:hover {
+      background-color: var(--color-burgundy-mid);
+      transform: translateY(-1px);
+      animation-play-state: paused;
+    }
+    .map-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================
+       9.5 ẢNH CHUYỂN TIẾP — JUST MARRIED (TRƯỚC WEDDING DAY)
+       ========================================================= */
+    .screen-just-married {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 682 / 1024;
+      container-type: inline-size;
+      background-color: #2B241E;
+      overflow: hidden;
+    }
+
+    .jm-photo-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .jm-photo-slot img.slot-img {
+      object-position: 50% 50%;
+    }
+
+    .jm-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(34, 22, 20, 0.56) 0%,
+        rgba(34, 22, 20, 0.28) 22%,
+        rgba(0, 0, 0, 0) 44%
+      );
+    }
+
+    .jm-caption {
+      position: absolute;
+      top: 5.5cqw;
+      left: 5cqw;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .jm-just {
+      font-family: 'Pinyon Script', var(--font-script);
+      font-size: 14.8cqw;
+      font-weight: 400;
+      line-height: 0.78;
+      color: #FFFFFF;
+      margin-right: 1.4cqw;
+      margin-bottom: -3cqw;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .jm-married {
+      font-family: var(--font-serif);
+      font-size: 10.6cqw;
+      font-weight: 300;
+      letter-spacing: 0.055em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.42);
+    }
+
+    /* =========================================================
+       10. MÀN HÌNH 6 — WEDDING TIMELINE NGANG (NỀN HOA NỔI) & DRESS CODE
+       ========================================================= */
+    .screen-timeline {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 682 / 1024;
+      container-type: inline-size;
+      background-color: #ECECE9;
+      color: var(--color-burgundy-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .tl-torn-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tl-content-wrap {
+      position: absolute;
+      top: 15.5%;
+      bottom: 15.5%;
+      left: 5%;
+      right: 5%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tl-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2cqw;
+    }
+
+    .tl-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.6cqw;
+    }
+    .tl-sprig {
+      width: 9.5cqw;
+      height: 5cqw;
+      color: var(--color-burgundy-mid);
+      flex-shrink: 0;
+    }
+    .tl-sprig--right {
+      transform: scaleX(-1);
+    }
+
+    .tl-heading {
+      font-family: var(--font-serif);
+      font-size: 6.8cqw;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-dark);
+      line-height: 1.05;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 1.4s var(--ease-lux) 0.15s, transform 1.4s var(--ease-lux) 0.15s;
+    }
+    .tl-content-wrap.is-visible .tl-heading {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .tl-date-sub {
+      font-family: var(--font-sans);
+      font-size: 2.5cqw;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--color-burgundy-mid);
+    }
+
+    /* Horizontal 3-Event Timeline Row (Groom's Side) */
+    .tl-diagram {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tl-row-three {
+      width: 84%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 4.2cqw;
+      align-items: stretch;
+    }
+
+    .tl-vdivider {
+      width: 1px;
+      background: rgba(83, 27, 36, 0.36);
+      margin: 1.5cqw 0;
+      opacity: 0;
+      transform: scaleY(0.5);
+      transition: opacity 1.2s var(--ease-lux) 0.45s, transform 1.2s var(--ease-lux) 0.45s;
+    }
+    .tl-content-wrap.is-visible .tl-vdivider {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .tl-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1.25s var(--ease-lux), transform 1.25s var(--ease-lux);
+    }
+    .tl-content-wrap.is-visible .tl-node {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tl-content-wrap.is-visible .tl-row-three .tl-node:nth-child(1) { transition-delay: 0.25s; }
+    .tl-content-wrap.is-visible .tl-row-three .tl-node:nth-child(3) { transition-delay: 0.55s; }
+    .tl-content-wrap.is-visible .tl-row-three .tl-node:nth-child(5) { transition-delay: 0.85s; }
+
+    .tl-sketch-icon {
+      width: 23.5cqw;
+      height: 24.5cqw;
+      object-fit: contain;
+      display: block;
+      color: var(--color-burgundy-dark);
+      margin-top: 3cqw;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tl-node-name {
+      font-family: var(--font-serif);
+      font-size: 3.35cqw;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--color-burgundy-dark);
+    }
+
+    .tl-node-time {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 3.6cqw;
+      letter-spacing: 0.08em;
+      color: var(--color-burgundy-mid);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-top: 0.9cqw;
+    }
+
+    /* Dress Code Block Inside Lace Floral Card */
+    .dresscode-box {
+      width: 92%;
+      padding-top: 5.5cqw;
+      border-top: 1px solid rgba(83, 27, 36, 0.22);
+    }
+    .dresscode-kicker {
+      font-family: var(--font-sans);
+      font-size: 2.35cqw;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-mid);
+      margin-bottom: 0.8cqw;
+    }
+    .dresscode-title {
+      font-family: var(--font-script);
+      font-size: 7.5cqw;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 3.5cqw;
+    }
+
+    .dresscode-swatches {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3.2cqw;
+    }
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4cqw;
+      opacity: 0;
+      transform: translateY(12px) scale(0.85);
+      transition: opacity 1.05s var(--ease-lux), transform 1.05s var(--ease-lux);
+    }
+    .dresscode-swatches.is-visible .swatch-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .dresscode-swatches.is-visible .swatch-item:nth-child(1) { transition-delay: 0.15s; }
+    .dresscode-swatches.is-visible .swatch-item:nth-child(2) { transition-delay: 0.32s; }
+    .dresscode-swatches.is-visible .swatch-item:nth-child(3) { transition-delay: 0.49s; }
+    .dresscode-swatches.is-visible .swatch-item:nth-child(4) { transition-delay: 0.66s; }
+    .dresscode-swatches.is-visible .swatch-item:nth-child(5) { transition-delay: 0.83s; }
+
+    .swatch-circle {
+      width: 9.4cqw;
+      height: 9.4cqw;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(83, 27, 36, 0.16);
+      border: 1.5px solid rgba(83, 27, 36, 0.35);
+    }
+    .swatch-label {
+      font-family: var(--font-sans);
+      font-size: 2.25cqw;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--color-burgundy-dark);
+    }
+
+    /* =========================================================
+       11. MÀN HÌNH 7 — LỊCH THÁNG 01/2027 (GÓC TRÊN PHẢI TRÊN ẢNH STUDIO)
+       ========================================================= */
+    .screen-calendar {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 682 / 1024;
+      container-type: inline-size;
+      background-color: #DCDFD7;
+      color: var(--color-burgundy-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cal-photo-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cal-wreath-content {
+      position: absolute;
+      top: 5.8%;
+      right: 5.8%;
+      width: 53%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+    .cal-wreath-content.reveal-up {
+      opacity: 0;
+      transform: translate3d(22px, 0, 0);
+      transition: opacity 1.35s var(--ease-lux), transform 1.35s var(--ease-lux);
+    }
+    .cal-wreath-content.reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cal-script-kicker {
+      font-family: var(--font-script);
+      font-size: 4.4cqw;
+      color: var(--color-burgundy-mid);
+      line-height: 1.05;
+      margin-bottom: 0.2cqw;
+    }
+
+    .cal-month-title {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1.5cqw;
+      color: var(--color-burgundy-dark);
+      margin-bottom: 1.8cqw;
+    }
+    .cal-month-script {
+      font-family: 'Alex Brush', var(--font-script);
+      font-size: 6.4cqw;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .cal-year-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 4.4cqw;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .cal-card {
+      width: 100%;
+    }
+
+    .cal-weekdays,
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.65cqw 0.15cqw;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-weekdays {
+      padding-bottom: 0.9cqw;
+      margin-bottom: 0.9cqw;
+      border-bottom: 1px solid rgba(83, 27, 36, 0.24);
+    }
+    .cal-weekdays span {
+      font-family: var(--font-sans);
+      font-size: 1.55cqw;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--color-burgundy-mid);
+    }
+
+    .cal-day {
+      position: relative;
+      width: 5.5cqw;
+      height: 4.7cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 3.35cqw;
+      font-weight: 500;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: #2B1A1C;
+    }
+
+    /* 16/01 Main Wedding Day Hand-Drawn Heart Circle */
+    .cal-day--wedding {
+      color: #531B24;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .cal-heart-sketch {
+      position: absolute;
+      inset: -1.3cqw -1.8cqw;
+      z-index: -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .screen-calendar.is-in-viewport .cal-heart-sketch {
+      animation: heartbeat 1.45s ease-in-out infinite;
+    }
+    .cal-heart-sketch svg {
+      width: 100%;
+      height: 100%;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      22% { transform: scale(1.13); }
+      42% { transform: scale(0.98); }
+      62% { transform: scale(1.08); }
+    }
+
+    /* =========================================================
+       12. MÀN HÌNH 8 — OUR STORY & ALBUM CAROUSEL
+       ========================================================= */
+    .screen-album {
+      position: relative;
+      background-color: var(--color-cream);
+      background-image: linear-gradient(rgba(248, 244, 237, 0.22), rgba(248, 244, 237, 0.22)), url("../assets/img_03.webp?h=1eca5c6b");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: var(--color-burgundy-dark);
+      padding: 60px 0 64px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .album-header {
+      padding: 0 18px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-kicker {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-burgundy-dark);
+      margin-bottom: -4px;
+    }
+
+    .gallery-script-title {
+      font-family: 'Alex Brush', var(--font-script);
+      font-size: 3.15rem;
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--color-burgundy-dark);
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 1.4s var(--ease-lux) 0.18s, transform 1.4s var(--ease-lux) 0.18s;
+    }
+    .album-header.is-visible .gallery-script-title {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .gallery-intro {
+      max-width: 394px;
+      margin: 14px auto 0;
+      font-family: var(--font-serif);
+      font-size: clamp(0.92rem, 3.72vw, 0.99rem);
+      font-weight: 500;
+      line-height: 1.56;
+      color: #3A151B;
+      text-align: justify;
+    }
+
+    /* Swipeable Horizontal Carousel */
+    .carousel-wrapper {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    /* 2-Tier Opposite-Direction Concept Marquee Gallery */
+    .gallery-marquee-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .gallery-tier-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-marquee-row {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 4px 0 8px;
+      contain: layout paint style;
+    }
+
+    .gallery-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .gallery-marquee-track--left {
+      animation: galleryMarqueeLeft 44s linear infinite;
+    }
+    .gallery-marquee-track--right {
+      animation: galleryMarqueeRight 62s linear infinite;
+    }
+
+    .screen-album:not(.is-in-viewport) .gallery-marquee-track,
+    .gallery-marquee-row:hover .gallery-marquee-track,
+    .gallery-marquee-row.is-paused .gallery-marquee-track,
+    body.edit-mode .gallery-marquee-track {
+      animation-play-state: paused;
+    }
+
+    body.edit-mode .gallery-marquee-row {
+      overflow-x: auto;
+      padding: 4px 16px 8px;
+    }
+    body.edit-mode .carousel-slide.is-marquee-clone {
+      display: none;
+    }
+
+    @keyframes galleryMarqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes galleryMarqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .carousel-slide {
+      flex: 0 0 158px;
+      width: 158px;
+      margin-right: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFDF9;
+      padding: 3px;
+      border: 1px solid rgba(198, 183, 162, 0.55);
+      box-shadow: 0 3px 8px rgba(83, 27, 36, 0.09);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.35s var(--ease-lux);
+    }
+    .carousel-slide:hover {
+      transform: translateY(-2px);
+    }
+
+    .album-photo-slot {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .album-photo-slot img.slot-img {
+      object-position: center 20%;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      background: rgba(20, 4, 7, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: min(460px, 94vw);
+      max-height: 84vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 216, 195, 0.4);
+      background: rgba(83, 27, 36, 0.85);
+      color: var(--color-cream);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       13. MÀN HÌNH 9 — RSVP (ẢNH CHÌM & FORM KÍNH MỜ) & SỔ LƯU BÚT
+       ========================================================= */
+    .screen-rsvp {
+      position: relative;
+      background-color: var(--color-burgundy-dark);
+      color: var(--color-cream);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .rsvp-photo-stage {
+      position: relative;
+      padding: 52px 22px 46px;
+      background-color: #2B1216;
+      overflow: hidden;
+    }
+
+    .rsvp-bg-slot {
+      position: absolute;
+      inset: -4% 0;
+      width: 100%;
+      height: 108%;
+      z-index: 0;
+    }
+    .rsvp-bg-slot img.slot-img {
+      object-position: center 62%;
+    }
+
+    .rsvp-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(46, 22, 24, 0.56) 0%,
+        rgba(48, 22, 24, 0.40) 42%,
+        rgba(56, 19, 25, 0.58) 82%,
+        var(--color-burgundy-dark) 100%
+      );
+    }
+
+    .rsvp-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .rsvp-wishes-wrap {
+      position: relative;
+      padding: 36px 22px 54px;
+      background-color: var(--color-burgundy-dark);
+    }
+
+    .rsvp-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .rsvp-script {
+      font-family: 'Alex Brush', var(--font-script);
+      font-size: 3rem;
+      color: #FFFDF9;
+      line-height: 0.96;
+      text-shadow: 0 2px 12px rgba(24, 6, 9, 0.45);
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 1.4s var(--ease-lux) 0.15s, transform 1.4s var(--ease-lux) 0.15s;
+    }
+    .rsvp-header.is-visible .rsvp-script {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .rsvp-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: none;
+      color: var(--color-cream);
+      margin-top: 2px;
+      text-shadow: 0 2px 10px rgba(24, 6, 9, 0.45);
+    }
+    .rsvp-note {
+      margin: 14px auto 0;
+      max-width: 340px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(248, 242, 234, 0.92);
+      text-shadow: 0 1px 6px rgba(20, 6, 8, 0.45);
+    }
+    .rsvp-note strong {
+      font-weight: 600;
+      color: #FFFDF9;
+    }
+    .rsvp-sparkle {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+      color: #FFFDF9;
+    }
+
+    /* Translucent Glass Form Box Over Sunken Photo */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 36px;
+      padding: 20px 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(243, 236, 226, 0.36);
+      background: rgba(34, 14, 17, 0.28);
+      box-shadow: 0 14px 32px rgba(20, 5, 8, 0.28);
+    }
+
+    .rsvp-field label,
+    .rsvp-field-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #FFFDF9;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 4px rgba(20, 6, 8, 0.4);
+    }
+
+    .rsvp-input,
+    .rsvp-textarea,
+    .rsvp-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(243, 236, 226, 0.34);
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFDF9;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rsvp-input::placeholder,
+    .rsvp-textarea::placeholder {
+      color: rgba(243, 236, 226, 0.56);
+    }
+    .rsvp-select option {
+      background: #42171D;
+      color: #F3ECE2;
+    }
+    .rsvp-input:focus,
+    .rsvp-textarea:focus,
+    .rsvp-select:focus {
+      border-color: rgba(243, 236, 226, 0.78);
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 3px rgba(231, 216, 195, 0.16);
+    }
+    .rsvp-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .rsvp-radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rsvp-radio-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(243, 236, 226, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: #FFFDF9;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .rsvp-radio-option:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .rsvp-radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .rsvp-check-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.2px solid rgba(243, 236, 226, 0.75);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .rsvp-radio-option input[type="radio"]:checked + .rsvp-check-box {
+      background: #9B6C61;
+      border-color: #FFFDF9;
+    }
+    .rsvp-radio-option input[type="radio"]:checked + .rsvp-check-box::after {
+      content: "";
+      width: 4px;
+      height: 7px;
+      border: solid #FFFDF9;
+      border-width: 0 1.6px 1.6px 0;
+      transform: rotate(42deg) translate(-0.5px, -0.5px);
+    }
+
+    .rsvp-row-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .rsvp-submit-btn {
+      margin-top: 4px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 236, 226, 0.28);
+      background: linear-gradient(135deg, #9F7066 0%, #83544B 100%);
+      color: #FFFDF9;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(24, 6, 9, 0.3);
+      transition: filter 0.25s ease, transform 0.2s ease;
+    }
+    .rsvp-submit-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .rsvp-submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Wishes List Box */
+    .wishes-heading {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-cream);
+      margin-bottom: 14px;
+    }
+
+    .wishes-box {
+      max-height: 300px;
+      overflow-y: auto;
+      background-color: var(--color-cream);
+      background-image: url("../assets/img_02.webp?h=2f2c1a66");
+      background-size: cover;
+      background-position: center;
+      color: var(--color-burgundy-dark);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--color-taupe);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-item {
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: #FFFDF9;
+      border: 1px solid rgba(198, 183, 162, 0.45);
+      animation: wishFadeInUp 0.55s var(--ease-lux);
+    }
+    @keyframes wishFadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .wish-author {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-burgundy-dark);
+    }
+    .wish-meta-tag {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--color-beige-warm);
+      color: var(--color-burgundy-dark);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .wish-text {
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: #44161D;
+    }
+
+    /* Footer */
+    .invitation-footer {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(198, 183, 162, 0.25);
+      text-align: center;
+    }
+    .footer-monogram {
+      width: 56px;
+      height: 46px;
+      color: var(--color-cream);
+      margin-bottom: 10px;
+    }
+    .footer-note {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      color: var(--color-beige-warm);
+      line-height: 1.2;
+    }
+    .footer-date {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.26em;
+      color: var(--color-taupe);
+    }
+
+    /* Accessibility: Respect Device Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      #ambientCanvas {
+        display: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-up,
+      .reveal-left,
+      .reveal-right,
+      .hero-anim,
+      .letter-heading,
+      .letter-body,
+      .letter-signatures,
+      .tw-char,
+      .mist-char,
+      .cd-box,
+      .family-col,
+      .family-role,
+      .family-parent,
+      .families-vline,
+      .invite-lead,
+      .invite-monogram-ql,
+      .invite-script-name,
+      .date-side-pill,
+      .date-big-day,
+      .invite-hosted-label,
+      .main-event-time,
+      .lunar-date,
+      .invite-venue-block,
+      .venue-name,
+      .venue-address,
+      .map-btn,
+      .tl-heading,
+      .tl-vdivider,
+      .tl-node,
+      .swatch-item,
+      .gallery-script-title,
+      .rsvp-script,
+      .cal-wreath-content.reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .inv-arch-content.is-visible .map-btn {
+        animation: none !important;
+      }
+      .tw-caret,
+      .cd-quote-veil {
+        display: none !important;
+      }
+      .gallery-marquee-row {
+        overflow-x: auto;
+      }
+      .gallery-marquee-track {
+        animation: none !important;
+      }
+      .carousel-slide.is-marquee-clone {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="envelope-locked guest-view">
+
+  <!-- Ambient Floating Light Particles Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Background Wedding Audio (Native HTML5 Audio — Ed Sheeran - Perfect; zero video popup on iPhone/Zalo!) -->
+  <audio id="bgAudio" src="../assets/bg-music.m4a" preload="metadata" loop playsinline></audio>
+
+  <!-- Floating Auto-Scroll & Music Buttons -->
+  <button type="button" class="auto-scroll-btn" id="autoScrollBtn" aria-label="Bật hoặc tạm dừng tự động cuộn">
+    <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="8 5 19 12 8 19 8 5"></polygon>
+    </svg>
+    <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+  </button>
+
+  <button type="button" class="music-toggle-btn" id="musicToggleBtn" aria-label="Bật hoặc tắt nhạc nền">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <span class="music-slash" aria-hidden="true"></span>
+  </button>
+
+  <!-- Interactive Image Editor Controls (Hidden on guest/online share view) -->
+  <button type="button" class="editor-launcher-btn" id="editorToggleBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9"></path>
+      <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+    </svg>
+    <span id="editorToggleLabel">Chỉnh sửa ảnh</span>
+  </button>
+
+  <aside class="editor-toolbar" id="editorToolbar" aria-label="Thanh công cụ chỉnh sửa ảnh">
+    <p class="editor-toolbar-desc">
+      <strong>Chế độ chỉnh sửa:</strong> Kéo thả file ảnh từ máy tính vào bất kỳ khung nào, hoặc bấm vào khung để chọn ảnh, kéo rê căn tâm &amp; phóng to/thu nhỏ.
+    </p>
+    <div class="editor-toolbar-grid">
+      <button type="button" class="slot-ctrl-btn" id="jumpHeroBtn">Tới Ảnh Chính</button>
+      <button type="button" class="slot-ctrl-btn" id="jumpAlbumBtn">Tới Album</button>
+      <button type="button" class="slot-ctrl-btn" id="hideToolbarBtn">Ẩn thanh công cụ</button>
+      <button type="button" class="slot-ctrl-btn" id="resetAllEditsBtn">Đặt lại mặc định</button>
+    </div>
+    <button type="button" class="slot-ctrl-btn slot-ctrl-btn--primary" id="exportHtmlBtn">
+      Xuất HTML gửi khách (ẩn công cụ)
+    </button>
+  </aside>
+
+  <!-- Selected Photo Slot Floating Control Bar -->
+  <div class="slot-controls-bar" id="slotControlsBar">
+    <div class="slot-controls-top">
+      <span class="slot-controls-title" id="activeSlotTitle">Khung ảnh: hero</span>
+      <div class="slot-controls-actions">
+        <button type="button" class="slot-ctrl-btn slot-ctrl-btn--primary" id="replaceSlotPhotoBtn">Thay ảnh</button>
+        <button type="button" class="slot-ctrl-btn" id="resetSlotBtn">Reset</button>
+        <button type="button" class="slot-ctrl-btn" id="closeSlotBarBtn">Xong</button>
+      </div>
+    </div>
+    <div class="slot-controls-zoom">
+      <span>Thu/Phóng</span>
+      <button type="button" class="slot-ctrl-btn" id="zoomOutBtn">-</button>
+      <input type="range" id="zoomSlider" min="1" max="2.5" step="0.02" value="1" />
+      <button type="button" class="slot-ctrl-btn" id="zoomInBtn">+</button>
+      <span id="zoomValueLabel">1.00x</span>
+    </div>
+  </div>
+  <input type="file" id="hiddenFileInput" accept="image/*" hidden />
+
+  <!-- Toast -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox for Album Viewing -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Đóng ảnh">&times;</button>
+    <img decoding="async" class="lightbox-img" id="lightboxImg" src="" alt="Ảnh cưới Mỹ Linh & Anh Quân" />
+  </div>
+
+  <!-- ======================================================
+       MAIN 480px MOBILE-FIRST INVITATION SHELL
+       ====================================================== -->
+  <main class="invitation-app" id="invitationApp">
+
+    <!-- ====================================================
+         MÀN HÌNH 1 — MỞ THIỆP 4 CÁNH HOA NỔI & THIỆP THANK YOU
+         ==================================================== -->
+    <section class="screen-envelope" id="screenEnvelope" aria-label="Màn hình mở phong bì thiệp cưới">
+      <div class="env-aspect-stage">
+        <!-- First Card Inside Envelope ("Thank you / FOR CELEBRATING WITH US") -->
+        <div class="env-thankyou-card" id="envThankYouCard">
+          <p class="ty-script" id="tyScript">Thank you</p>
+          <p class="ty-sub" id="tySubLine1">FOR CELEBRATING</p>
+          <p class="ty-sub ty-sub--2" id="tySubLine2">WITH US</p>
+        </div>
+
+        <!-- 4 Triangular 3D Embossed Ivory Floral Envelope Flaps -->
+        <div class="env-flaps-layer">
+          <!-- Top Flap -->
+          <div class="env-tri-wrap env-tri-wrap--top">
+            <div class="env-tri-face">
+              <img decoding="async" class="env-tri-img" src="../assets/img_04.webp?h=a00b119c" alt="" aria-hidden="true" />
+              <svg class="env-tri-bevel" viewBox="0 0 675 1200" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,0 337.5,600 675,0" fill="none" stroke="rgba(205,180,142,0.55)" stroke-width="5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Flap -->
+          <div class="env-tri-wrap env-tri-wrap--bottom">
+            <div class="env-tri-face">
+              <img decoding="async" class="env-tri-img" src="../assets/img_04.webp?h=a00b119c" alt="" aria-hidden="true" />
+              <svg class="env-tri-bevel" viewBox="0 0 675 1200" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,1200 337.5,600 675,1200" fill="none" stroke="rgba(205,180,142,0.55)" stroke-width="5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Flap -->
+          <div class="env-tri-wrap env-tri-wrap--right">
+            <div class="env-tri-face">
+              <img decoding="async" class="env-tri-img" src="../assets/img_04.webp?h=a00b119c" alt="" aria-hidden="true" />
+              <svg class="env-tri-bevel" viewBox="0 0 675 1200" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="675,0 337.5,600 675,1200" fill="none" stroke="rgba(216,192,152,0.72)" stroke-width="6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Left Flap + Attached Gold Rose Wax Seal -->
+          <div class="env-tri-wrap env-tri-wrap--left">
+            <div class="env-tri-face">
+              <img decoding="async" class="env-tri-img" src="../assets/img_04.webp?h=a00b119c" alt="Phong bì thiệp cưới hoa nổi" />
+              <svg class="env-tri-bevel" viewBox="0 0 675 1200" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,0 337.5,600 0,1200" fill="none" stroke="rgba(216,192,152,0.75)" stroke-width="6" />
+              </svg>
+            </div>
+            <button type="button" class="wax-seal-btn" id="openEnvelopeBtn" aria-label="Chạm vào con dấu hoa hồng vàng để mở thiệp cưới">
+              <img decoding="async" class="wax-seal-img" src="../assets/img_05.webp?h=ab4cf3ea" alt="Con dấu sáp vàng hoa hồng mở thiệp" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Tap Hint Pill -->
+        <div class="env-content">
+          <div class="env-tap-pill" role="button" tabindex="0" aria-label="Mở thiệp cưới Mỹ Linh & Anh Quân">
+            <span class="env-couple-names">MỸ LINH &amp; ANH QUÂN</span>
+            <span class="env-tap-hint">Chạm vào con dấu để mở thiệp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 2 — ẢNH CHÍNH CÔ DÂU CHÚ RỂ (HERO COVER)
+         ==================================================== -->
+    <section class="screen-hero" id="screenHero" aria-label="Ảnh chính Mỹ Linh và Anh Quân">
+      <div class="editable-photo-slot hero-photo-slot" data-slot="hero" data-label="Ảnh bìa chính (Hero)">
+        <img decoding="async" fetchpriority="high" class="slot-img" src="../assets/img_06.webp?h=14e1aae2" alt="Mỹ Linh và Anh Quân" />
+        <span class="slot-edit-badge">hero</span>
+        <span class="slot-drop-hint">Thả ảnh mới vào đây</span>
+      </div>
+
+      <div class="hero-gradient-overlay" aria-hidden="true"></div>
+
+      <div class="hero-overlay-content">
+        <h1 class="hero-names" id="heroNamesTitle"><span class="hero-name-part" data-mist-text>MỸ LINH</span> <span class="hero-amp" data-mist-text>&amp;</span> <span class="hero-name-part" data-mist-text>ANH QUÂN</span></h1>
+        <p class="hero-date" id="heroDateText" data-mist-text>16.01.2027</p>
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span>Cuộn xuống</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 3 — ẢNH THIỆP CHỮ MỜI (GỬI NHỮNG NGƯỜI THÂN THƯƠNG)
+         ==================================================== -->
+    <section class="screen-letter" id="screenLetter" aria-label="Thư mời gửi những người thân thương">
+      <div class="editable-photo-slot letter-bg-slot" data-slot="letter-bg" data-label="Ảnh nền mờ thư mời">
+        <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_07.webp?h=4c9d0b2f" alt="Ảnh nền thư mời" />
+        <span class="slot-edit-badge">letter-bg</span>
+        <span class="slot-drop-hint">Thả ảnh mới vào đây</span>
+      </div>
+      <div class="letter-bg-tint" aria-hidden="true"></div>
+
+      <article class="letter-paper-card reveal-up">
+        <div class="paper-texture" aria-hidden="true"></div>
+
+        <!-- Subtle Embossed Botanical Relief (Top & Bottom) -->
+        <svg class="letter-emboss-floral letter-emboss-floral--top" viewBox="0 0 400 110" fill="none" aria-hidden="true">
+          <g stroke="#C6B7A2" stroke-width="1.1" stroke-linecap="round">
+            <path d="M20 12 C48 22, 62 46, 54 74 C40 62, 24 44, 20 12 Z" fill="rgba(231,216,195,0.45)" />
+            <path d="M58 6 C72 28, 78 52, 64 78" />
+            <circle cx="88" cy="24" r="14" fill="rgba(231,216,195,0.35)" />
+            <circle cx="88" cy="24" r="6" />
+            <path d="M380 14 C350 24, 336 52, 344 82 C362 68, 376 46, 380 14 Z" fill="rgba(231,216,195,0.45)" />
+            <circle cx="312" cy="26" r="16" fill="rgba(231,216,195,0.35)" />
+            <circle cx="312" cy="26" r="7" />
+            <path d="M135 8 Q200 28 265 8" stroke-dasharray="2 4" />
+          </g>
+        </svg>
+        <svg class="letter-emboss-floral letter-emboss-floral--bottom" viewBox="0 0 400 110" fill="none" aria-hidden="true">
+          <g stroke="#C6B7A2" stroke-width="1.1" stroke-linecap="round">
+            <path d="M20 12 C48 22, 62 46, 54 74 C40 62, 24 44, 20 12 Z" fill="rgba(231,216,195,0.45)" />
+            <circle cx="88" cy="24" r="14" fill="rgba(231,216,195,0.35)" />
+            <path d="M380 14 C350 24, 336 52, 344 82 C362 68, 376 46, 380 14 Z" fill="rgba(231,216,195,0.45)" />
+            <circle cx="312" cy="26" r="16" fill="rgba(231,216,195,0.35)" />
+          </g>
+        </svg>
+
+        <div class="letter-card-inner">
+          <h2 class="letter-heading">Gửi những người<br />Thân Thương</h2>
+          <p class="letter-body">
+            Chúng mình – Mỹ Linh &amp; Anh Quân – muốn gửi đến những người thân thương nhất lời mời trân quý cho ngày hai đứa chính thức bước sang hành trình mới. Cảm ơn mọi người đã luôn dõi theo, chứng kiến và thương yêu chúng mình trong suốt chặng đường ấy.
+          </p>
+          <div class="letter-signatures">
+            <span class="letter-sign-name">Mỹ Linh</span>
+            <span class="monogram-ql letter-sign-monogram" aria-hidden="true"></span>
+            <span class="letter-sign-name">Anh Quân</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 4 — COUNTDOWN TRONG ẢNH GHÉP GIẤY XÉ TAY
+         ==================================================== -->
+    <section class="screen-countdown" id="screenCountdown" aria-label="Đếm ngược ngày cưới">
+      <div class="countdown-envelope-stage" id="countdownEnvStage">
+        <img
+          class="cd-template-img"
+          src="../assets/img_08_nhagai.webp?h=22c3bb73"
+          alt="Đếm ngược ngày cưới Mỹ Linh và Anh Quân"
+        />
+
+        <!-- Soft veil masks revealing the 2 quote sentences left-to-right -->
+        <div class="cd-quote-veil cd-quote-veil--1" aria-hidden="true"></div>
+        <div class="cd-quote-veil cd-quote-veil--2" aria-hidden="true"></div>
+        <div class="cd-quote-veil cd-quote-veil--3" aria-hidden="true"></div>
+
+        <div class="cd-template-overlay">
+          <p class="dc-happening">ĐẾM NGƯỢC ĐẾN GIỜ LÀNH</p>
+
+          <div class="countdown-row" id="countdownGrid" aria-live="polite">
+            <div class="cd-box">
+              <span class="cd-num" id="cdDays">00</span>
+              <span class="cd-unit">Ngày</span>
+            </div>
+            <span class="cd-colon">:</span>
+            <div class="cd-box">
+              <span class="cd-num" id="cdHours">00</span>
+              <span class="cd-unit">Giờ</span>
+            </div>
+            <span class="cd-colon">:</span>
+            <div class="cd-box">
+              <span class="cd-num" id="cdMins">00</span>
+              <span class="cd-unit">Phút</span>
+            </div>
+            <span class="cd-colon">:</span>
+            <div class="cd-box">
+              <span class="cd-num" id="cdSecs">00</span>
+              <span class="cd-unit">Giây</span>
+            </div>
+          </div>
+          <p class="countdown-status-msg" id="countdownStatusMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 5 — THIỆP MỜI CHÍNH (KHUNG VÒM HOA NỔI & CHỮ LỒNG Q&L)
+         ==================================================== -->
+    <section class="screen-invitation" id="screenInvitation" aria-label="Thiệp mời chính hai gia đình">
+      <img
+        class="inv-arch-bg"
+        src="../assets/img_02.webp?h=2f2c1a66"
+        alt="Nền thiệp mời khung vòm hoa dập nổi"
+      />
+
+      <div class="inv-arch-content reveal-up">
+        <!-- 2 Symmetrical Family Columns Separated by Vertical Line -->
+        <div class="families-grid">
+          <div class="family-col">
+            <p class="family-role">NHÀ GÁI</p>
+            <p class="family-parent">Ông. Đặng Xuân Hương</p>
+            <p class="family-parent">Bà. Nguyễn Thị Thinh</p>
+          </div>
+
+          <div class="families-vline" aria-hidden="true"></div>
+
+          <div class="family-col">
+            <p class="family-role">NHÀ TRAI</p>
+            <p class="family-parent">Ông. Nguyễn Hữu Hồng</p>
+            <p class="family-parent">Bà. Nguyễn Hồng Thanh</p>
+          </div>
+        </div>
+
+        <p class="invite-lead">
+          TRÂN TRỌNG KÍNH MỜI TỚI DỰ<br />
+          BUỔI TIỆC CƯỚI CỦA GIA ĐÌNH CHÚNG TÔI
+        </p>
+
+        <!-- Flowing Script Couple Names Centered Around Q&L Monogram -->
+        <div class="invite-couple-script">
+          <span class="invite-script-name invite-script-name--bride">Mỹ Linh</span>
+          <span class="monogram-ql invite-monogram-ql" aria-hidden="true"></span>
+          <span class="invite-script-name invite-script-name--groom">Anh Quân</span>
+        </div>
+
+        <!-- Event Timing & Date -->
+        <div class="invite-timing-block">
+          <p class="invite-hosted-label">ĐƯỢC TỔ CHỨC VÀO LÚC</p>
+          <p class="main-event-time">15:30, THỨ BẢY</p>
+
+          <div class="main-event-date-row">
+            <span class="date-side-pill date-side-pill--left">THÁNG 01</span>
+            <span class="date-big-day">16</span>
+            <span class="date-side-pill date-side-pill--right">NĂM 2027</span>
+          </div>
+          <p class="lunar-date">( Tức ngày 09 tháng 12 năm Bính Ngọ )</p>
+        </div>
+
+        <!-- Venue & Direction -->
+        <div class="invite-venue-block">
+          <h3 class="venue-name">TƯ GIA NHÀ GÁI</h3>
+          <p class="venue-address">Số nhà 589 Đường Thượng Lâm<br />Phúc Sơn - Hà Nội</p>
+          <a
+            class="map-btn"
+            href="https://www.google.com/maps/search/?api=1&query=So+nha+589+Duong+Thuong+Lam+Phuc+Son+Ha+Noi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            CHỈ ĐƯỜNG
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         ẢNH CHUYỂN TIẾP — JUST MARRIED (TRƯỚC WEDDING DAY)
+         ==================================================== -->
+    <section class="screen-just-married" id="screenJustMarried" aria-label="Just Married — Mỹ Linh và Anh Quân">
+      <div class="editable-photo-slot jm-photo-slot" data-slot="just-married" data-label="Ảnh Just Married">
+        <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_09.webp?h=435afd48" alt="Mỹ Linh và Anh Quân — Just Married" />
+        <span class="slot-edit-badge">just-married</span>
+        <span class="slot-drop-hint">Thả ảnh mới vào đây</span>
+      </div>
+      <div class="jm-gradient" aria-hidden="true"></div>
+      <div class="jm-caption reveal-up">
+        <span class="jm-just">Just</span>
+        <span class="jm-married">MARRIED</span>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 6 — WEDDING TIMELINE NGANG (NỀN HOA NỔI) & DRESS CODE
+         ==================================================== -->
+    <section class="screen-timeline" id="screenTimeline" aria-label="Lịch trình hôn lễ và trang phục">
+      <img
+        class="tl-torn-bg"
+        src="../assets/img_02.webp?h=2f2c1a66"
+        alt="Nền hoa nổi trắng kem Wedding Timeline"
+      />
+
+      <div class="tl-content-wrap reveal-up">
+        <!-- Title flanked by hand-drawn leafy sprigs -->
+        <div class="tl-header">
+          <div class="tl-title-row">
+            <svg class="tl-sprig" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8 Q32 16 58 28" />
+              <path d="M16 11 Q12 3 21 5 Q24 9 16 11 Z" />
+              <path d="M14 11 Q8 18 17 20 Q20 15 14 11 Z" />
+              <path d="M30 16 Q28 7 37 10 Q38 15 30 16 Z" />
+              <path d="M28 16 Q24 24 33 25 Q35 20 28 16 Z" />
+              <path d="M44 21 Q43 13 51 16 Q51 20 44 21 Z" />
+            </svg>
+            <h2 class="tl-heading">WEDDING DAY</h2>
+            <svg class="tl-sprig tl-sprig--right" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8 Q32 16 58 28" />
+              <path d="M16 11 Q12 3 21 5 Q24 9 16 11 Z" />
+              <path d="M14 11 Q8 18 17 20 Q20 15 14 11 Z" />
+              <path d="M30 16 Q28 7 37 10 Q38 15 30 16 Z" />
+              <path d="M28 16 Q24 24 33 25 Q35 20 28 16 Z" />
+              <path d="M44 21 Q43 13 51 16 Q51 20 44 21 Z" />
+            </svg>
+          </div>
+          <p class="tl-date-sub">TIMELINE · 16 . 01 . 2027</p>
+        </div>
+
+        <!-- Horizontal 2-Event Bride Timeline -->
+        <div class="tl-diagram">
+          <div class="tl-row-three">
+            <!-- Đón Khách: Cổng hoa cưới -->
+            <div class="tl-node">
+              <span class="tl-node-name">Đón Khách</span>
+              <span class="tl-node-time">15H30</span>
+              <img loading="lazy" decoding="async" class="tl-sketch-icon" src="../assets/img_10.webp?h=882629fa" alt="Cổng hoa đón khách" />
+            </div>
+
+            <div class="tl-vdivider" aria-hidden="true"></div>
+
+            <!-- Nhập Tiệc: Đĩa ăn tiệc cưới -->
+            <div class="tl-node">
+              <span class="tl-node-name">Nhập Tiệc</span>
+              <span class="tl-node-time">16H00</span>
+              <img loading="lazy" decoding="async" class="tl-sketch-icon" src="../assets/img_12.webp?h=fe677d75" alt="Bàn tiệc nhập tiệc" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dress Code Inside Burgundy Card -->
+        <div class="dresscode-box">
+          <p class="dresscode-kicker">TRANG PHỤC THAM DỰ</p>
+          <h3 class="dresscode-title">Dress Code</h3>
+          <div class="dresscode-swatches" id="dresscodeSwatches">
+            <div class="swatch-item">
+              <span class="swatch-circle" style="background-color: #531B24;"></span>
+              <span class="swatch-label">Đỏ Đô</span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-circle" style="background-color: #6A2931;"></span>
+              <span class="swatch-label">Rượu Vang</span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-circle" style="background-color: #C6B7A2;"></span>
+              <span class="swatch-label">Taupe</span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-circle" style="background-color: #E7D8C3;"></span>
+              <span class="swatch-label">Be Ấm</span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-circle" style="background-color: #F3ECE2;"></span>
+              <span class="swatch-label">Kem Ngà</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 7 — LỊCH THÁNG 01/2027 (GÓC TRÊN PHẢI TRÊN ẢNH STUDIO)
+         ==================================================== -->
+    <section class="screen-calendar" id="screenCalendar" aria-label="Lịch tháng 1 năm 2027">
+      <div class="editable-photo-slot cal-photo-slot" data-slot="calendar" data-label="Ảnh nền Lịch cưới">
+        <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_13.webp?h=c87a7bc4" alt="Mỹ Linh và Anh Quân — Lịch tháng 01 năm 2027" />
+        <span class="slot-edit-badge">calendar</span>
+        <span class="slot-drop-hint">Thả ảnh mới vào đây</span>
+      </div>
+
+      <div class="cal-wreath-content reveal-up">
+        <p class="cal-script-kicker">Save the date</p>
+        <h2 class="cal-month-title">
+          <span class="cal-month-script">January</span>
+          <span class="cal-year-italic">2027</span>
+        </h2>
+
+        <div class="cal-card">
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>MON</span>
+            <span>TUE</span>
+            <span>WED</span>
+            <span>THU</span>
+            <span>FRI</span>
+            <span>SAT</span>
+            <span>SUN</span>
+          </div>
+
+          <!-- January 1, 2027 is Friday -> 4 empty offset cells -->
+          <div class="cal-days-grid">
+            <span></span><span></span><span></span><span></span>
+            <span class="cal-day">1</span>
+            <span class="cal-day">2</span>
+            <span class="cal-day">3</span>
+
+            <span class="cal-day">4</span>
+            <span class="cal-day">5</span>
+            <span class="cal-day">6</span>
+            <span class="cal-day">7</span>
+            <span class="cal-day">8</span>
+            <span class="cal-day">9</span>
+            <span class="cal-day">10</span>
+
+            <span class="cal-day">11</span>
+            <span class="cal-day">12</span>
+            <span class="cal-day">13</span>
+            <span class="cal-day">14</span>
+            <span class="cal-day">15</span>
+            <span class="cal-day cal-day--wedding" title="16/01 - Tiệc Cưới Nhà Gái">
+              <span class="cal-heart-sketch" aria-hidden="true">
+                <svg viewBox="0 0 64 58" fill="none">
+                  <path
+                    d="M32 51 C20 42, 6 30, 7 18 C7.5 10, 14 6, 21 8 C26 9.5, 30 14, 32 18 C34 14, 38 9.5, 43 8 C50 6, 56.5 10, 57 18 C58 30, 44 42, 32 51 Z"
+                    stroke="#7D1824"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M33 49 C22 40, 9 29, 10 18 C10.5 11.5, 16 8, 22 9.5 C26.5 10.8, 30 15, 32 18.5 C34 14.5, 38.5 10.5, 43.5 9.5 C49.5 8.2, 54.5 12, 54.5 18.5 C54.5 29.5, 42 40.5, 33 49 Z"
+                    stroke="#531B24"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    opacity="0.82"
+                  />
+                </svg>
+              </span>
+              16
+            </span>
+            <span class="cal-day">17</span>
+
+            <span class="cal-day">18</span>
+            <span class="cal-day">19</span>
+            <span class="cal-day">20</span>
+            <span class="cal-day">21</span>
+            <span class="cal-day">22</span>
+            <span class="cal-day">23</span>
+            <span class="cal-day">24</span>
+
+            <span class="cal-day">25</span>
+            <span class="cal-day">26</span>
+            <span class="cal-day">27</span>
+            <span class="cal-day">28</span>
+            <span class="cal-day">29</span>
+            <span class="cal-day">30</span>
+            <span class="cal-day">31</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 8 — OUR GALLERY (CHỮ GIỚI THIỆU & LIST ẢNH CƯỚI)
+         ==================================================== -->
+    <section class="screen-album" id="screenAlbum" aria-label="Our Gallery — Mỹ Linh và Anh Quân">
+      <div class="paper-texture" aria-hidden="true"></div>
+
+      <div class="album-header reveal-up">
+        <p class="gallery-kicker">OUR</p>
+        <h2 class="gallery-script-title">Gallery</h2>
+        <p class="gallery-intro">
+          Nơi lưu giữ những khoảnh khắc trọn vẹn nhất trên hành trình yêu thương của chúng tôi.
+          Mỗi khung hình là một dấu ấn kỷ niệm, một cung bậc cảm xúc và một câu chuyện nhỏ mà chúng tôi xin trân trọng gửi gắm, sẻ chia cùng quý vị.
+        </p>
+      </div>
+
+      <!-- 2-Tier Concept Auto-Scrolling Gallery (Opposite Directions) -->
+      <div class="gallery-marquee-stack reveal-up">
+        <div class="gallery-tier-block">
+          <div class="gallery-marquee-row" aria-label="Album Concept 1: Áo dài cổ điển">
+            <div class="gallery-marquee-track gallery-marquee-track--left">
+              <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-1" data-label="Album 1 — Áo dài cầu thang">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_14.webp?h=62739240" alt="Áo dài trên cầu thang vòm" />
+              <span class="slot-edit-badge">album-1</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-2" data-label="Album 2 — Áo dài đại sảnh">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_15.webp?h=fcaa36fd" alt="Áo dài trước cửa vòm kính" />
+              <span class="slot-edit-badge">album-2</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-3" data-label="Album 3 — Áo dài cửa kính">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_16.webp?h=53eff963" alt="Áo dài bên cửa kính ngược sáng" />
+              <span class="slot-edit-badge">album-3</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-4" data-label="Album 4 — Áo dài nắm tay">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_17.webp?h=5932a614" alt="Áo dài nắm tay bên cửa hoa văn" />
+              <span class="slot-edit-badge">album-4</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-tier-block">
+          <div class="gallery-marquee-row" aria-label="Album Concept 2: Studio váy cưới và gia đình">
+            <div class="gallery-marquee-track gallery-marquee-track--right">
+              <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-5" data-label="Album 5 — Studio váy ren">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_18.webp?h=e394d58f" alt="Studio váy cưới ren và hoa tulip" />
+              <span class="slot-edit-badge">album-5</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-6" data-label="Album 6 — Studio nắm tay">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_19.webp?h=dfe09d5d" alt="Studio nắm tay mỉm cười" />
+              <span class="slot-edit-badge">album-6</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-7" data-label="Album 7 — Studio nhìn nhau">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_20.webp?h=8ac77f20" alt="Studio trao ánh nhìn trìu mến" />
+              <span class="slot-edit-badge">album-7</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-8" data-label="Album 8 — Studio toàn thân">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_21.webp?h=18ad84f4" alt="Studio toàn thân váy xoè ren" />
+              <span class="slot-edit-badge">album-8</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-9" data-label="Album 9 — Studio dáng ngồi">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_22.webp?h=c6ce2ccc" alt="Studio chú rể ngồi bên cô dâu" />
+              <span class="slot-edit-badge">album-9</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-10" data-label="Album 10 — Gia đình nhỏ">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_23.webp?h=f712d5ab" alt="Khoảnh khắc gia đình cùng bé" />
+              <span class="slot-edit-badge">album-10</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="editable-photo-slot album-photo-slot" data-slot="album-11" data-label="Album 11 — Bé gái váy trắng">
+              <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_24.webp?h=e73a5611" alt="Bé gái mặc váy trắng nơ xinh" />
+              <span class="slot-edit-badge">album-11</span>
+              <span class="slot-drop-hint">Thả ảnh</span>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         MÀN HÌNH 9 — GỬI LỜI CHÚC & XÁC NHẬN THAM DỰ (ẢNH CHÌM RSVP)
+         ==================================================== -->
+    <section class="screen-rsvp" id="screenRsvp" aria-label="Xác nhận tham dự và gửi lời chúc">
+      <div class="rsvp-photo-stage">
+        <div class="editable-photo-slot rsvp-bg-slot" data-slot="rsvp-bg" data-label="Ảnh nền chìm RSVP">
+          <img loading="lazy" decoding="async" class="slot-img" src="../assets/img_25.webp?h=2068c1cd" alt="Ảnh nền chìm xác nhận tham dự" />
+          <span class="slot-edit-badge">rsvp-bg</span>
+          <span class="slot-drop-hint">Thả ảnh</span>
+        </div>
+        <div class="rsvp-bg-scrim" aria-hidden="true"></div>
+
+        <div class="rsvp-inner">
+          <div class="rsvp-header reveal-up">
+            <p class="rsvp-script">Thư mời</p>
+            <h2 class="rsvp-title">tham dự lễ cưới</h2>
+            <p class="rsvp-note">
+              Rất mong nhận được phản hồi tham dự của Quý khách<br />
+              <strong>trước ngày 10.01.2027</strong><br />
+              để gia đình chúng tôi có thể tiếp đón trọn vẹn nhất.
+            </p>
+            <div class="rsvp-sparkle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
+              </svg>
+            </div>
+          </div>
+
+          <form class="rsvp-form reveal-up" id="rsvpForm" style="margin-bottom: 0;">
+          <div class="rsvp-field">
+            <label for="guestName">Tên của Quý khách*</label>
+            <input class="rsvp-input" type="text" id="guestName" name="name" placeholder="Nhập họ tên của Quý khách..." required />
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-field-label">Xác nhận sự tham dự của Quý khách*</span>
+            <div class="rsvp-radio-stack">
+              <label class="rsvp-radio-option">
+                <input type="radio" name="attend" value="Có, mình sẽ đến" checked />
+                <span class="rsvp-check-box" aria-hidden="true"></span>
+                <span>Tôi sẽ tham dự</span>
+              </label>
+              <label class="rsvp-radio-option">
+                <input type="radio" name="attend" value="Xin lỗi mình bận mất rồi" />
+                <span class="rsvp-check-box" aria-hidden="true"></span>
+                <span>Tiếc quá, tôi có việc bận không thể đến</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-row-split">
+            <div class="rsvp-field">
+              <label for="guestCompanion">Số khách tham dự*</label>
+              <select class="rsvp-select" id="guestCompanion" name="companion">
+                <option value="1 người">1 người</option>
+                <option value="2 người">2 người</option>
+                <option value="Đi cùng gia đình">Đi cùng gia đình</option>
+              </select>
+            </div>
+
+            <div class="rsvp-field">
+              <label for="guestSide">Khách mời của*</label>
+              <select class="rsvp-select" id="guestSide" name="side">
+                <option value="Khách Nhà Gái" selected>Khách Nhà Gái</option>
+                <option value="Khách Nhà Trai">Khách Nhà Trai</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rsvp-field">
+            <label for="guestWish">Gửi lời nhắn tới chúng tôi nhé</label>
+            <textarea class="rsvp-textarea" id="guestWish" name="wish" placeholder="Viết lời chúc phúc dành cho Mỹ Linh &amp; Anh Quân..." required></textarea>
+          </div>
+
+          <button type="submit" class="rsvp-submit-btn">Gửi lời nhắn và xác nhận</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="rsvp-wishes-wrap">
+        <h3 class="wishes-heading reveal-up">YOUR WISHES</h3>
+        <div class="wishes-box reveal-up" id="wishesList" aria-live="polite"></div>
+
+        <footer class="invitation-footer reveal-up">
+          <span class="monogram-ql footer-monogram" aria-hidden="true"></span>
+          <p class="footer-note">Thank you for celebrating with us</p>
+          <p class="footer-date">MỸ LINH &amp; ANH QUÂN · 16 . 01 . 2027</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      /* =====================================================
+         CONFIGURATION (Optional Google Apps Script Webhook)
+         ===================================================== */
+      const GOOGLE_SHEET_WEBHOOK_URL = "";
+      const STORAGE_PHOTO_KEY = "ml_aq_nhagai_photo_edits_v1";
+      const STORAGE_WISHES_KEY = "ml_aq_nhagai_wishes_v1";
+      const WEDDING_TARGET_ISO = "2027-01-16T15:30:00+07:00";
+
+      /* =====================================================
+         TOAST HELPER
+         ===================================================== */
+      const toastEl = document.getElementById("appToast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-shown");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-shown"), 3000);
+      }
+
+      /* =====================================================
+         1. ENVELOPE OPENING & NATIVE HTML5 AUDIO PLAYER
+         ===================================================== */
+      const screenEnvelope = document.getElementById("screenEnvelope");
+      const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+      const screenHero = document.getElementById("screenHero");
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const bgAudio = document.getElementById("bgAudio");
+
+      let isMusicPlaying = false;
+      let isEnvelopeOpened = false;
+
+      function syncMusicUI() {
+        musicToggleBtn.classList.toggle("is-playing", isMusicPlaying);
+      }
+
+      if (bgAudio) {
+        bgAudio.volume = 0.78;
+        bgAudio.addEventListener("play", () => {
+          isMusicPlaying = true;
+          syncMusicUI();
+        });
+        bgAudio.addEventListener("pause", () => {
+          isMusicPlaying = false;
+          syncMusicUI();
+        });
+        bgAudio.addEventListener("error", () => {
+          isMusicPlaying = false;
+          syncMusicUI();
+        });
+      }
+
+      function tryPlayMusic() {
+        if (!bgAudio) return;
+        try {
+          bgAudio.volume = 0.78;
+          const playPromise = bgAudio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                isMusicPlaying = true;
+                syncMusicUI();
+              })
+              .catch(() => {
+                isMusicPlaying = false;
+                syncMusicUI();
+              });
+          } else {
+            isMusicPlaying = !bgAudio.paused;
+            syncMusicUI();
+          }
+        } catch (err) {
+          isMusicPlaying = false;
+          syncMusicUI();
+        }
+      }
+
+      function pauseMusic() {
+        if (bgAudio) {
+          try {
+            bgAudio.pause();
+          } catch (err) {}
+        }
+        isMusicPlaying = false;
+        syncMusicUI();
+      }
+
+      function prepareMistReveal(elements) {
+        const allSpans = [];
+        elements.forEach((el) => {
+          if (!el) return;
+          const text = el.textContent;
+          el.textContent = "";
+          Array.from(text).forEach((ch) => {
+            const span = document.createElement("span");
+            span.className = ch === " " ? "mist-char is-mist-space" : "mist-char";
+            span.textContent = ch === " " ? "\u00A0" : ch;
+            el.appendChild(span);
+            if (ch !== " ") allSpans.push(span);
+          });
+        });
+        return allSpans;
+      }
+
+      function triggerMistReveal(spans, spreadMs) {
+        if (!spans || !spans.length) return;
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+          spans.forEach((s) => s.classList.add("is-sharp"));
+          return;
+        }
+        // Organic deterministic-random shuffle so letters sharpen scattered like the reference video
+        const order = spans.map((_, idx) => idx);
+        let seed = 16012027 + spans.length * 37;
+        for (let i = order.length - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const j = seed % (i + 1);
+          const tmp = order[i];
+          order[i] = order[j];
+          order[j] = tmp;
+        }
+        const total = order.length;
+        order.forEach((spanIdx, rank) => {
+          const delayMs = total > 1 ? Math.round((rank / (total - 1)) * spreadMs) : 0;
+          spans[spanIdx].style.transitionDelay = delayMs + "ms";
+        });
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            spans.forEach((s) => s.classList.add("is-sharp"));
+          });
+        });
+      }
+
+      const thankYouMistSpans = prepareMistReveal([
+        document.getElementById("tyScript"),
+        document.getElementById("tySubLine1"),
+        document.getElementById("tySubLine2")
+      ]);
+      const heroMistSpans = prepareMistReveal(
+        Array.from(document.querySelectorAll("#screenHero [data-mist-text]"))
+      );
+
+      function openEnvelope() {
+        if (isEnvelopeOpened) return;
+        isEnvelopeOpened = true;
+        tryPlayMusic();
+        predecodeImagesSequentially();
+        screenEnvelope.classList.add("is-opening");
+        // 1) As flaps swing open quickly, dissolve in "Thank you / FOR CELEBRATING WITH US"
+        setTimeout(() => {
+          triggerMistReveal(thankYouMistSpans, 850);
+        }, 280);
+        // 2) Fade out Thank You card smoothly while Hero Cover photo fades & blooms into view
+        setTimeout(() => {
+          screenEnvelope.classList.add("is-fading-to-hero");
+          document.body.classList.remove("envelope-locked");
+          screenHero.classList.add("is-revealed");
+          triggerMistReveal(heroMistSpans, 1150);
+          checkVisibleSectionsNow();
+        }, 2350);
+        // 3) Hide envelope layer once fade-out completes
+        setTimeout(() => {
+          screenEnvelope.classList.add("is-opened");
+        }, 3300);
+        // 4) Begin gentle GPU sub-pixel auto-scroll after Hero photo & names settle
+        setTimeout(() => {
+          startAutoScroll();
+        }, 4850);
+      }
+
+      /* Background sequential image pre-decoder so scrolling NEVER stalls waiting for lazy WebP decode */
+      let predecodeStarted = false;
+      function predecodeImagesSequentially() {
+        if (predecodeStarted) return;
+        predecodeStarted = true;
+        const lazyImgs = Array.from(document.querySelectorAll('img[loading="lazy"]'));
+        let i = 0;
+        function decodeNext() {
+          if (i >= lazyImgs.length) return;
+          const img = lazyImgs[i++];
+          img.loading = "eager";
+          const finish = () => setTimeout(decodeNext, 70);
+          if (typeof img.decode === "function") {
+            img.decode().then(finish).catch(finish);
+          } else {
+            finish();
+          }
+        }
+        setTimeout(decodeNext, 400);
+      }
+
+      /* =====================================================
+         1B. ULTRA-SMOOTH GPU SUB-PIXEL AUTO-SCROLL (60/120FPS)
+         Uses pure GPU translate3d glide during auto-scroll (zero integer-pixel
+         window.scrollTo judder!) and seamlessly hands off to native window.scrollTo
+         on the exact same pixel when the user touches, wheels, or pauses.
+         ===================================================== */
+      const invitationApp = document.querySelector(".invitation-app");
+      const autoScrollBtn = document.getElementById("autoScrollBtn");
+      let isAutoScrolling = false;
+      let autoScrollRaf = null;
+      let autoScrollStartTs = null;
+      let autoScrollLastTs = null;
+      let lastSweepTs = 0;
+      let anchorScrollY = 0;
+      let virtualScrollY = 0;
+      let cachedMaxScroll = 0;
+      let cachedRevealMetrics = [];
+      let cachedViewportMetrics = [];
+      const AUTO_SCROLL_PX_PER_SEC = 42;
+
+      function getLayoutTopRelativeToApp(el) {
+        let top = 0;
+        let cur = el;
+        while (cur && cur !== invitationApp && cur !== document.body) {
+          top += cur.offsetTop || 0;
+          cur = cur.offsetParent;
+        }
+        return top;
+      }
+
+      function refreshScrollMetrics() {
+        const appH = invitationApp ? invitationApp.offsetHeight : document.documentElement.scrollHeight;
+        cachedMaxScroll = Math.max(0, appH - window.innerHeight);
+        const allReveals = Array.from(revealEls);
+        if (countdownEnvStage && !allReveals.includes(countdownEnvStage)) {
+          allReveals.push(countdownEnvStage);
+        }
+        cachedRevealMetrics = allReveals.map((el) => ({
+          el,
+          top: getLayoutTopRelativeToApp(el),
+          height: el.offsetHeight || 100
+        }));
+        const vpSecs = Array.from(
+          document.querySelectorAll("#screenHero, #screenCountdown, #screenInvitation, #screenJustMarried, #screenCalendar, #screenAlbum")
+        );
+        cachedViewportMetrics = vpSecs.map((el) => ({
+          el,
+          top: getLayoutTopRelativeToApp(el),
+          height: el.offsetHeight || 400
+        }));
+      }
+      window.addEventListener("resize", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("orientationchange", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+
+      function updateAutoScrollBtnUI() {
+        if (autoScrollBtn) {
+          autoScrollBtn.classList.toggle("is-active", isAutoScrolling);
+        }
+      }
+
+      function syncRevealsAtVirtualY(y) {
+        const vh = window.innerHeight || 800;
+        for (let i = 0; i < cachedRevealMetrics.length; i++) {
+          const m = cachedRevealMetrics[i];
+          if (m.el.classList.contains("is-visible")) continue;
+          const vTop = m.top - y;
+          const vBottom = vTop + m.height;
+          if (m.el === letterCard) {
+            /* Trigger right when #screenLetter has entered ~1/3 of the viewport (never at Hero scrollY = 0) */
+            if (y >= 24 && vTop < vh * 0.74 && vBottom > vh * 0.12) {
+              activateRevealTarget(m.el);
+            }
+          } else if (vTop < vh * 0.82 && vBottom > vh * 0.12) {
+            activateRevealTarget(m.el);
+          }
+        }
+        for (let i = 0; i < cachedViewportMetrics.length; i++) {
+          const m = cachedViewportMetrics[i];
+          const vTop = m.top - y;
+          const vBottom = vTop + m.height;
+          const inVp = vTop < vh + 120 && vBottom > -120;
+          const hadVp = m.el.classList.contains("is-in-viewport");
+          if (inVp !== hadVp) {
+            m.el.classList.toggle("is-in-viewport", inVp);
+            if (inVp && m.el.id === "screenCountdown") {
+              tickCountdown(true);
+            }
+          }
+        }
+      }
+
+      function stopAutoScroll() {
+        if (!isAutoScrolling && !autoScrollRaf) return;
+        const finalY = Math.max(0, Math.min(cachedMaxScroll, Math.round(virtualScrollY)));
+        isAutoScrolling = false;
+        autoScrollStartTs = null;
+        autoScrollLastTs = null;
+        if (autoScrollRaf) {
+          window.cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        if (invitationApp) {
+          invitationApp.classList.remove("is-auto-gliding");
+          invitationApp.style.transform = "";
+        }
+        if (Math.abs(window.scrollY - finalY) >= 1) {
+          window.scrollTo(0, finalY);
+        }
+        updateAutoScrollBtnUI();
+      }
+
+      function autoScrollStep(ts) {
+        if (!isAutoScrolling) return;
+        if (
+          document.body.classList.contains("envelope-locked") ||
+          document.body.classList.contains("edit-mode") ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        ) {
+          stopAutoScroll();
+          return;
+        }
+        if (autoScrollLastTs === null) {
+          autoScrollStartTs = ts;
+          autoScrollLastTs = ts;
+          lastSweepTs = ts;
+        }
+        const dt = Math.min(34, Math.max(0, ts - autoScrollLastTs));
+        autoScrollLastTs = ts;
+
+        if (virtualScrollY >= cachedMaxScroll - 1) {
+          stopAutoScroll();
+          return;
+        }
+
+        const ramp = Math.min(1, (ts - autoScrollStartTs) / 550);
+        const speed = AUTO_SCROLL_PX_PER_SEC * (0.28 + 0.72 * ramp);
+        virtualScrollY = Math.min(cachedMaxScroll, virtualScrollY + (speed * dt) / 1000);
+
+        if (invitationApp) {
+          const glideOffset = virtualScrollY - anchorScrollY;
+          invitationApp.style.transform = "translate3d(0, " + (-glideOffset).toFixed(2) + "px, 0)";
+        }
+
+        if (ts - lastSweepTs >= 220) {
+          lastSweepTs = ts;
+          syncRevealsAtVirtualY(virtualScrollY);
+        }
+
+        autoScrollRaf = window.requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoScroll() {
+        if (
+          isAutoScrolling ||
+          !invitationApp ||
+          document.body.classList.contains("envelope-locked") ||
+          document.body.classList.contains("edit-mode") ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        ) {
+          return;
+        }
+        refreshScrollMetrics();
+        if (window.scrollY >= cachedMaxScroll - 4) {
+          window.scrollTo(0, 0);
+        }
+        anchorScrollY = window.scrollY;
+        virtualScrollY = anchorScrollY;
+        isAutoScrolling = true;
+        autoScrollStartTs = null;
+        autoScrollLastTs = null;
+        invitationApp.classList.add("is-auto-gliding");
+        updateAutoScrollBtnUI();
+        autoScrollRaf = window.requestAnimationFrame(autoScrollStep);
+      }
+
+      if (autoScrollBtn) {
+        autoScrollBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isAutoScrolling) {
+            stopAutoScroll();
+          } else {
+            startAutoScroll();
+          }
+        });
+      }
+
+      /* Pause & hand off seamlessly to native scroll on any manual touch/wheel/click */
+      window.addEventListener("wheel", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("touchstart", (e) => {
+        if (!isAutoScrolling) return;
+        if (e.target && e.target.closest("#autoScrollBtn, #musicToggleBtn")) return;
+        stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("pointerdown", (e) => {
+        if (!isAutoScrolling || e.pointerType === "touch") return;
+        if (e.target && e.target.closest("#autoScrollBtn, #musicToggleBtn")) return;
+        stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("scroll", () => {
+        if (isAutoScrolling && Math.abs(window.scrollY - anchorScrollY) > 8) {
+          /* User dragged native scrollbar directly: release GPU transform and respect native scrollY */
+          virtualScrollY = window.scrollY;
+          stopAutoScroll();
+        }
+      }, { passive: true });
+      window.addEventListener("keydown", (e) => {
+        if (isAutoScrolling && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
+          stopAutoScroll();
+        }
+      });
+      document.addEventListener("focusin", (e) => {
+        if (isAutoScrolling && e.target && e.target.closest("#rsvpForm")) {
+          stopAutoScroll();
+        }
+      });
+
+      openEnvelopeBtn.addEventListener("click", openEnvelope);
+      const envTapPill = document.querySelector(".env-tap-pill");
+      if (envTapPill) envTapPill.addEventListener("click", openEnvelope);
+
+      musicToggleBtn.addEventListener("click", () => {
+        if (isMusicPlaying) {
+          pauseMusic();
+        } else {
+          tryPlayMusic();
+        }
+      });
+
+      /* =====================================================
+         2. SCROLL REVEAL, LETTER TYPEWRITER & COUNTDOWN OBSERVER
+         ===================================================== */
+      const countdownEnvStage = document.getElementById("countdownEnvStage");
+      const dcHappeningEl = document.querySelector(".dc-happening");
+      const screenLetter = document.getElementById("screenLetter");
+      const letterCard = document.querySelector(".letter-paper-card");
+      const letterHeading = document.querySelector(".letter-heading");
+      const letterBody = document.querySelector(".letter-body");
+      const albumHeader = document.querySelector(".album-header");
+      const galleryIntroEl = document.querySelector(".gallery-intro");
+      const invArchContent = document.querySelector(".inv-arch-content");
+      const revealEls = document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, #dresscodeSwatches");
+
+      function prepareTypewriter(el) {
+        if (!el) return null;
+        const lockedHeight = el.offsetHeight;
+        if (lockedHeight > 0) {
+          el.style.minHeight = lockedHeight + "px";
+        }
+        const spans = [];
+        const frag = document.createDocumentFragment();
+        /* Preserve <br> line breaks while wrapping words into lightweight .tw-char spans */
+        Array.from(el.childNodes).forEach((node) => {
+          if (node.nodeType === 1 && node.tagName === "BR") {
+            frag.appendChild(document.createElement("br"));
+            return;
+          }
+          const segment = (node.textContent || "").replace(/\s+/g, " ").trim();
+          if (!segment) return;
+          const words = segment.split(" ");
+          for (let i = 0; i < words.length; i++) {
+            if (i > 0) frag.appendChild(document.createTextNode(" "));
+            const span = document.createElement("span");
+            span.className = "tw-char";
+            span.textContent = words[i];
+            frag.appendChild(span);
+            spans.push(span);
+          }
+        });
+        el.textContent = "";
+        el.appendChild(frag);
+        return { el, spans, caret: null, started: false };
+      }
+
+      function runTypewriter(state, opts) {
+        if (!state || state.started) return;
+        state.started = true;
+        const { spans, caret } = state;
+        const { wordMs, punctMs, startDelay, onDone } = opts;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !spans.length) {
+          spans.forEach((s) => s.classList.add("is-shown"));
+          if (caret) caret.classList.add("is-done");
+          if (onDone) onDone();
+          return;
+        }
+        /* Pre-compute cumulative reveal timeline so a single VSync rAF drives everything with zero timer jitter */
+        const schedule = new Float32Array(spans.length);
+        let t = startDelay;
+        for (let i = 0; i < spans.length; i++) {
+          schedule[i] = t;
+          const txt = spans[i].textContent;
+          const lastCh = txt.charAt(txt.length - 1);
+          t += lastCh === "." || lastCh === "," || lastCh === "–" || lastCh === "!" ? punctMs : wordMs;
+        }
+        let idx = 0;
+        let startTs = null;
+        function tick(ts) {
+          if (startTs === null) startTs = ts;
+          const elapsed = ts - startTs;
+          while (idx < spans.length && elapsed >= schedule[idx]) {
+            spans[idx++].classList.add("is-shown");
+          }
+          if (idx >= spans.length) {
+            if (caret) caret.classList.add("is-done");
+            if (onDone) onDone();
+            return;
+          }
+          window.requestAnimationFrame(tick);
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      const letterHeadingTypeState = prepareTypewriter(letterHeading);
+      const letterTypeState = prepareTypewriter(letterBody);
+      const countdownTypeState = prepareTypewriter(dcHappeningEl);
+      const galleryTypeState = prepareTypewriter(galleryIntroEl);
+
+      function activateRevealTarget(target) {
+        if (target.classList.contains("is-visible")) return;
+        target.classList.add("is-visible");
+        if (target === countdownEnvStage) {
+          countdownEnvStage.classList.add("is-open");
+          runTypewriter(countdownTypeState, {
+            wordMs: 115,
+            punctMs: 150,
+            startDelay: 2550
+          });
+        }
+        if (target === letterCard) {
+          if (screenLetter) screenLetter.classList.add("is-letter-active");
+          runTypewriter(letterHeadingTypeState, {
+            wordMs: 95,
+            punctMs: 130,
+            startDelay: 120,
+            onDone: () => {
+              runTypewriter(letterTypeState, {
+                wordMs: 64,
+                punctMs: 150,
+                startDelay: 80,
+                onDone: () => letterCard.classList.add("is-typed")
+              });
+            }
+          });
+        }
+        if (target === albumHeader) {
+          runTypewriter(galleryTypeState, {
+            wordMs: 74,
+            punctMs: 175,
+            startDelay: 220
+          });
+        }
+      }
+
+      function checkVisibleSectionsNow() {
+        if (document.body.classList.contains("envelope-locked")) return;
+        const vh = window.innerHeight || 800;
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (el === letterCard) {
+            /* Trigger right when #screenLetter has entered ~1/3 of the screen, never at Hero scrollY = 0 */
+            if (window.scrollY >= 24 && rect.top < vh * 0.74 && rect.bottom > vh * 0.12) {
+              activateRevealTarget(el);
+            }
+            return;
+          }
+          if (rect.top < vh * 0.82 && rect.bottom > vh * 0.12) {
+            activateRevealTarget(el);
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (document.body.classList.contains("envelope-locked")) return;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            activateRevealTarget(entry.target);
+          });
+        },
+        { threshold: 0.22, rootMargin: "0px 0px -6% 0px" }
+      );
+
+      revealEls.forEach((el) => {
+        if (el !== letterCard) observer.observe(el);
+      });
+      if (letterCard) {
+        const letterObserver = new IntersectionObserver(
+          (entries) => {
+            if (document.body.classList.contains("envelope-locked")) return;
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const currentY = isAutoScrolling ? virtualScrollY : window.scrollY;
+              const rect = entry.target.getBoundingClientRect();
+              const vh = window.innerHeight || 800;
+              if (currentY >= 24 && rect.top < vh * 0.76) {
+                activateRevealTarget(entry.target);
+              }
+            });
+          },
+          { threshold: [0.18, 0.3, 0.45], rootMargin: "0px 0px -4% 0px" }
+        );
+        letterObserver.observe(letterCard);
+      }
+      if (countdownEnvStage) observer.observe(countdownEnvStage);
+
+      /* =====================================================
+         3. REAL-TIME COUNTDOWN TO 2027-01-16T15:30:00+07:00
+         ===================================================== */
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins");
+      const cdSecs = document.getElementById("cdSecs");
+      const cdStatus = document.getElementById("countdownStatusMsg");
+      const targetTime = new Date(WEDDING_TARGET_ISO).getTime();
+      const cdSecEl = document.getElementById("screenCountdown");
+      let lastRenderedSec = null;
+
+      function pad2(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function tickCountdown(force) {
+        /* Avoid unnecessary DOM text mutations when #screenCountdown is offscreen */
+        if (!force && lastRenderedSec !== null && cdSecEl && !cdSecEl.classList.contains("is-in-viewport")) {
+          return;
+        }
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = "00";
+          cdHours.textContent = "00";
+          cdMins.textContent = "00";
+          cdSecs.textContent = "00";
+          cdStatus.textContent = "Hôm nay là ngày trọng đại của Mỹ Linh & Anh Quân!";
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = pad2(days);
+        cdHours.textContent = pad2(hours);
+        cdMins.textContent = pad2(mins);
+        const secStr = pad2(secs);
+        cdSecs.textContent = secStr;
+        if (!force && lastRenderedSec !== null && lastRenderedSec !== secStr) {
+          cdSecs.classList.remove("is-ticking");
+          window.requestAnimationFrame(() => cdSecs.classList.add("is-ticking"));
+        }
+        lastRenderedSec = secStr;
+      }
+      tickCountdown(true);
+      setInterval(() => tickCountdown(false), 1000);
+
+      /* =====================================================
+         4. 2-TIER CONCEPT MARQUEE GALLERY & LIGHTBOX
+         ===================================================== */
+      const marqueeRows = Array.from(document.querySelectorAll(".gallery-marquee-row"));
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      function bindSlideLightbox(slide) {
+        const slot = slide.querySelector(".editable-photo-slot");
+        if (!slot) return;
+        slot.addEventListener("click", () => {
+          if (document.body.classList.contains("edit-mode")) return;
+          const img = slot.querySelector("img.slot-img");
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxModal.classList.add("is-open");
+          lightboxModal.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      marqueeRows.forEach((row) => {
+        const track = row.querySelector(".gallery-marquee-track");
+        if (!track) return;
+        const originalSlides = Array.from(track.querySelectorAll(".carousel-slide"));
+        originalSlides.forEach((slide) => {
+          bindSlideLightbox(slide);
+          const clone = slide.cloneNode(true);
+          clone.classList.add("is-marquee-clone");
+          clone.setAttribute("aria-hidden", "true");
+          const cloneSlot = clone.querySelector("[data-slot]");
+          if (cloneSlot) cloneSlot.removeAttribute("data-slot");
+          track.appendChild(clone);
+          bindSlideLightbox(clone);
+        });
+
+        row.addEventListener("touchstart", () => row.classList.add("is-paused"), { passive: true });
+        row.addEventListener("touchend", () => row.classList.remove("is-paused"), { passive: true });
+        row.addEventListener("touchcancel", () => row.classList.remove("is-paused"), { passive: true });
+      });
+
+      function closeLightbox() {
+        lightboxModal.classList.remove("is-open");
+        lightboxModal.setAttribute("aria-hidden", "true");
+      }
+      lightboxCloseBtn.addEventListener("click", closeLightbox);
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      /* =====================================================
+         5. RSVP FORM & YOUR WISHES (localStorage + Webhook)
+         ===================================================== */
+      const rsvpForm = document.getElementById("rsvpForm");
+      const wishesList = document.getElementById("wishesList");
+
+      const DEFAULT_WISHES = [
+        {
+          name: "Gia đình Bác Hùng",
+          wish: "Chúc hai cháu Mỹ Linh & Anh Quân trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau trọn đời!",
+          attend: "Có, mình sẽ đến",
+          companion: "Đi cùng gia đình",
+          side: "Khách Nhà Gái"
+        },
+        {
+          name: "Nhóm bạn Đại học",
+          wish: "Cuối cùng ngày vui cũng tới! Chúc đôi bạn trẻ mãi giữ nụ cười rạng rỡ như hôm nay nhé.",
+          attend: "Có, mình sẽ đến",
+          companion: "2 người",
+          side: "Khách Nhà Trai"
+        }
+      ];
+
+      function loadWishes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_WISHES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (err) {}
+        return DEFAULT_WISHES.slice();
+      }
+
+      function saveWishes(list) {
+        try {
+          localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+
+      function createWishNode(item) {
+        const div = document.createElement("div");
+        div.className = "wish-item";
+        const head = document.createElement("div");
+        head.className = "wish-item-head";
+
+        const author = document.createElement("span");
+        author.className = "wish-author";
+        author.textContent = item.name;
+
+        const tag = document.createElement("span");
+        tag.className = "wish-meta-tag";
+        tag.textContent = item.side;
+
+        head.appendChild(author);
+        head.appendChild(tag);
+
+        const body = document.createElement("p");
+        body.className = "wish-text";
+        body.textContent = item.wish;
+
+        div.appendChild(head);
+        div.appendChild(body);
+        return div;
+      }
+
+      let wishesData = loadWishes();
+      function renderAllWishes() {
+        wishesList.innerHTML = "";
+        wishesData.forEach((item) => wishesList.appendChild(createWishNode(item)));
+      }
+      renderAllWishes();
+
+      async function sendToGoogleSheet(payload) {
+        if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+        try {
+          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {}
+      }
+
+      rsvpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = new FormData(rsvpForm);
+        const entry = {
+          name: String(formData.get("name") || "").trim(),
+          wish: String(formData.get("wish") || "").trim(),
+          attend: String(formData.get("attend") || ""),
+          companion: String(formData.get("companion") || ""),
+          side: String(formData.get("side") || ""),
+          time: new Date().toISOString()
+        };
+        if (!entry.name || !entry.wish) return;
+
+        wishesData.unshift(entry);
+        saveWishes(wishesData);
+        wishesList.prepend(createWishNode(entry));
+        wishesList.scrollTop = 0;
+
+        sendToGoogleSheet(entry);
+        rsvpForm.reset();
+        showToast("Cảm ơn bạn đã gửi lời chúc & xác nhận tham dự!");
+      });
+
+      /* =====================================================
+         6. INTERACTIVE IMAGE EDITOR (DRAG-DROP, PAN, ZOOM, EXPORT)
+         ===================================================== */
+      const urlParams = new URLSearchParams(window.location.search);
+      const isPublicHost =
+        window.location.protocol.startsWith("http") &&
+        !["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+      const isExportedGuest = document.documentElement.dataset.sharedGuest === "true";
+
+      if (isExportedGuest || (isPublicHost && urlParams.get("edit") !== "1")) {
+        document.body.classList.add("guest-view");
+      }
+
+      const editorToggleBtn = document.getElementById("editorToggleBtn");
+      const editorToggleLabel = document.getElementById("editorToggleLabel");
+      const hideToolbarBtn = document.getElementById("hideToolbarBtn");
+      const resetAllEditsBtn = document.getElementById("resetAllEditsBtn");
+      const exportHtmlBtn = document.getElementById("exportHtmlBtn");
+      const jumpHeroBtn = document.getElementById("jumpHeroBtn");
+      const jumpAlbumBtn = document.getElementById("jumpAlbumBtn");
+
+      const slotControlsBar = document.getElementById("slotControlsBar");
+      const activeSlotTitle = document.getElementById("activeSlotTitle");
+      const replaceSlotPhotoBtn = document.getElementById("replaceSlotPhotoBtn");
+      const resetSlotBtn = document.getElementById("resetSlotBtn");
+      const closeSlotBarBtn = document.getElementById("closeSlotBarBtn");
+      const zoomSlider = document.getElementById("zoomSlider");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomValueLabel = document.getElementById("zoomValueLabel");
+      const hiddenFileInput = document.getElementById("hiddenFileInput");
+
+      const photoSlots = Array.from(document.querySelectorAll(".editable-photo-slot"));
+      let activeSlotEl = null;
+
+      function loadPhotoState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PHOTO_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      let photoState = loadPhotoState();
+
+      function savePhotoState() {
+        try {
+          localStorage.setItem(STORAGE_PHOTO_KEY, JSON.stringify(photoState));
+        } catch (err) {
+          showToast("Bộ nhớ trình duyệt đầy — hãy xuất HTML để lưu ảnh.");
+        }
+      }
+
+      function applySlotTransform(slotEl, data) {
+        const img = slotEl.querySelector("img.slot-img");
+        const x = typeof data.x === "number" ? data.x : 0;
+        const y = typeof data.y === "number" ? data.y : 0;
+        const zoom = typeof data.zoom === "number" ? data.zoom : 1;
+        img.style.setProperty("--pan-x", x.toFixed(2) + "%");
+        img.style.setProperty("--pan-y", y.toFixed(2) + "%");
+        img.style.setProperty("--zoom", zoom.toFixed(2));
+        if (data.src) {
+          img.src = data.src;
+        }
+      }
+
+      function syncControlBar() {
+        if (!activeSlotEl) {
+          slotControlsBar.classList.remove("is-active");
+          return;
+        }
+        const slotId = activeSlotEl.dataset.slot;
+        const label = activeSlotEl.dataset.label || slotId;
+        const state = photoState[slotId] || { x: 0, y: 0, zoom: 1 };
+        const zoom = typeof state.zoom === "number" ? state.zoom : 1;
+        activeSlotTitle.textContent = "Khung: " + label;
+        zoomSlider.value = zoom.toFixed(2);
+        zoomValueLabel.textContent = zoom.toFixed(2) + "x";
+        slotControlsBar.classList.add("is-active");
+      }
+
+      function selectSlot(slotEl) {
+        photoSlots.forEach((s) => s.classList.remove("is-selected"));
+        activeSlotEl = slotEl;
+        if (activeSlotEl) {
+          activeSlotEl.classList.add("is-selected");
+        }
+        syncControlBar();
+      }
+
+      /* Compress large local images smoothly onto canvas so localStorage & export stay fast */
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("read_error"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => resolve(reader.result);
+            img.onload = () => {
+              const maxSide = 1600;
+              let w = img.naturalWidth;
+              let h = img.naturalHeight;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.86));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function replaceSlotWithFile(slotEl, file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Vui lòng chọn tệp hình ảnh hợp lệ.");
+          return;
+        }
+        const slotId = slotEl.dataset.slot;
+        try {
+          const dataUrl = await compressImageFile(file);
+          photoState[slotId] = { src: dataUrl, x: 0, y: 0, zoom: 1 };
+          applySlotTransform(slotEl, photoState[slotId]);
+          savePhotoState();
+          selectSlot(slotEl);
+          showToast("Đã cập nhật ảnh cho khung " + slotId);
+        } catch (err) {
+          showToast("Không thể đọc tệp ảnh này.");
+        }
+      }
+
+      /* Apply saved edits on boot */
+      photoSlots.forEach((slotEl) => {
+        const slotId = slotEl.dataset.slot;
+        const slotImg = slotEl.querySelector("img.slot-img");
+        if (slotImg && !slotImg.dataset.defaultSrc) {
+          slotImg.dataset.defaultSrc = slotImg.getAttribute("src") || "";
+        }
+        if (photoState[slotId]) {
+          applySlotTransform(slotEl, photoState[slotId]);
+        }
+
+        /* Drag & Drop File Replacement */
+        slotEl.addEventListener("dragover", (e) => {
+          if (!document.body.classList.contains("edit-mode")) return;
+          e.preventDefault();
+          slotEl.classList.add("is-drag-over");
+        });
+        slotEl.addEventListener("dragleave", () => {
+          slotEl.classList.remove("is-drag-over");
+        });
+        slotEl.addEventListener("drop", (e) => {
+          if (!document.body.classList.contains("edit-mode")) return;
+          e.preventDefault();
+          slotEl.classList.remove("is-drag-over");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) replaceSlotWithFile(slotEl, file);
+        });
+
+        /* Pointer Pan / Click to Select */
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let basePanX = 0;
+        let basePanY = 0;
+        let isDragging = false;
+        let movedEnough = false;
+
+        slotEl.addEventListener("pointerdown", (e) => {
+          if (!document.body.classList.contains("edit-mode")) return;
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          e.preventDefault();
+          selectSlot(slotEl);
+          const slotId = slotEl.dataset.slot;
+          const current = photoState[slotId] || { x: 0, y: 0, zoom: 1 };
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          basePanX = current.x || 0;
+          basePanY = current.y || 0;
+          isDragging = true;
+          movedEnough = false;
+          slotEl.classList.add("is-dragging");
+          slotEl.setPointerCapture(e.pointerId);
+        });
+
+        slotEl.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            movedEnough = true;
+          }
+          const rect = slotEl.getBoundingClientRect();
+          const pctX = basePanX + (dx / Math.max(1, rect.width)) * 100;
+          const pctY = basePanY + (dy / Math.max(1, rect.height)) * 100;
+          const clampedX = Math.max(-45, Math.min(45, pctX));
+          const clampedY = Math.max(-45, Math.min(45, pctY));
+          const slotId = slotEl.dataset.slot;
+          photoState[slotId] = Object.assign({}, photoState[slotId], {
+            x: clampedX,
+            y: clampedY,
+            zoom: (photoState[slotId] && photoState[slotId].zoom) || 1
+          });
+          applySlotTransform(slotEl, photoState[slotId]);
+        });
+
+        function finishDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          slotEl.classList.remove("is-dragging");
+          if (slotEl.hasPointerCapture && slotEl.hasPointerCapture(e.pointerId)) {
+            slotEl.releasePointerCapture(e.pointerId);
+          }
+          if (movedEnough) {
+            savePhotoState();
+          }
+        }
+
+        slotEl.addEventListener("pointerup", finishDrag);
+        slotEl.addEventListener("pointercancel", finishDrag);
+      });
+
+      /* Edit Mode Toggle */
+      function setEditMode(enabled) {
+        document.body.classList.toggle("edit-mode", enabled);
+        editorToggleLabel.textContent = enabled ? "Đang chỉnh sửa" : "Chỉnh sửa ảnh";
+        if (enabled && !isEnvelopeOpened) {
+          openEnvelope();
+        }
+        if (!enabled) {
+          selectSlot(null);
+        }
+      }
+
+      if (editorToggleBtn) {
+        editorToggleBtn.addEventListener("click", () => {
+          setEditMode(!document.body.classList.contains("edit-mode"));
+        });
+
+        hideToolbarBtn.addEventListener("click", () => {
+          setEditMode(false);
+          document.body.classList.add("guest-view");
+          showToast("Đang xem bản khách. Tải lại trang để mở lại công cụ chỉnh sửa.");
+        });
+
+        jumpHeroBtn.addEventListener("click", () => {
+          if (!isEnvelopeOpened) openEnvelope();
+          screenHero.scrollIntoView({ behavior: "smooth" });
+        });
+
+        jumpAlbumBtn.addEventListener("click", () => {
+          if (!isEnvelopeOpened) openEnvelope();
+          document.getElementById("screenAlbum").scrollIntoView({ behavior: "smooth" });
+        });
+
+        replaceSlotPhotoBtn.addEventListener("click", () => {
+          if (!activeSlotEl) return;
+          hiddenFileInput.value = "";
+          hiddenFileInput.click();
+        });
+
+        hiddenFileInput.addEventListener("change", () => {
+          const file = hiddenFileInput.files && hiddenFileInput.files[0];
+          if (file && activeSlotEl) {
+            replaceSlotWithFile(activeSlotEl, file);
+          }
+        });
+
+        function updateActiveZoom(newZoom) {
+          if (!activeSlotEl) return;
+          const slotId = activeSlotEl.dataset.slot;
+          const clamped = Math.max(1, Math.min(2.5, newZoom));
+          photoState[slotId] = Object.assign({}, photoState[slotId], {
+            x: (photoState[slotId] && photoState[slotId].x) || 0,
+            y: (photoState[slotId] && photoState[slotId].y) || 0,
+            zoom: clamped
+          });
+          applySlotTransform(activeSlotEl, photoState[slotId]);
+          syncControlBar();
+          savePhotoState();
+        }
+
+        zoomSlider.addEventListener("input", () => {
+          updateActiveZoom(parseFloat(zoomSlider.value));
+        });
+        zoomOutBtn.addEventListener("click", () => {
+          updateActiveZoom(parseFloat(zoomSlider.value) - 0.1);
+        });
+        zoomInBtn.addEventListener("click", () => {
+          updateActiveZoom(parseFloat(zoomSlider.value) + 0.1);
+        });
+
+        resetSlotBtn.addEventListener("click", () => {
+          if (!activeSlotEl) return;
+          const slotId = activeSlotEl.dataset.slot;
+          delete photoState[slotId];
+          savePhotoState();
+          const img = activeSlotEl.querySelector("img.slot-img");
+          img.style.removeProperty("--pan-x");
+          img.style.removeProperty("--pan-y");
+          img.style.removeProperty("--zoom");
+          if (img.dataset.defaultSrc) {
+            img.src = img.dataset.defaultSrc;
+          }
+          syncControlBar();
+          showToast("Đã đặt lại khung " + slotId);
+        });
+
+        closeSlotBarBtn.addEventListener("click", () => {
+          selectSlot(null);
+        });
+
+        resetAllEditsBtn.addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_PHOTO_KEY);
+          window.location.reload();
+        });
+
+        /* Export Clean Guest HTML */
+        exportHtmlBtn.addEventListener("click", () => {
+          const cloneDoc = document.documentElement.cloneNode(true);
+          cloneDoc.dataset.sharedGuest = "true";
+          const cloneBody = cloneDoc.querySelector("body");
+          cloneBody.className = "envelope-locked guest-view";
+
+          const cloneEnv = cloneDoc.getElementById("screenEnvelope");
+          if (cloneEnv) cloneEnv.className = "screen-envelope";
+
+          const cloneHero = cloneDoc.getElementById("screenHero");
+          if (cloneHero) cloneHero.className = "screen-hero";
+
+          ["editorToggleBtn", "editorToolbar", "slotControlsBar", "hiddenFileInput"].forEach((id) => {
+            const el = cloneDoc.getElementById(id);
+            if (el) el.remove();
+          });
+
+          cloneDoc.querySelectorAll(".editable-photo-slot").forEach((slot) => {
+            slot.classList.remove("is-selected", "is-dragging", "is-drag-over");
+          });
+
+          const htmlOutput = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+          const blob = new Blob([htmlOutput], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "thiep-cuoi-anh-quan-my-linh-online.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("Đã xuất file thiệp online hoàn chỉnh (đã ẩn công cụ chỉnh sửa)!");
+        });
+      }
+
+      /* =====================================================
+         7. ULTRA-LIGHTWEIGHT 60FPS AMBIENT PARTICLES, VIEWPORT PAUSE & PARALLAX
+         ===================================================== */
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+      const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)");
+
+      /* Pause ALL offscreen infinite animations (Hero cue, Countdown, Invitation map wiggle, Just Married, Calendar heartbeat, 2-Tier Marquee) */
+      const viewportTrackedSections = document.querySelectorAll(
+        "#screenHero, #screenCountdown, #screenInvitation, #screenJustMarried, #screenCalendar, #screenAlbum"
+      );
+      if ("IntersectionObserver" in window && viewportTrackedSections.length) {
+        const vpObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle("is-in-viewport", entry.isIntersecting);
+              if (entry.isIntersecting && entry.target.id === "screenCountdown") {
+                tickCountdown(true);
+              }
+            });
+          },
+          { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
+        );
+        viewportTrackedSections.forEach((sec) => vpObserver.observe(sec));
+      } else {
+        viewportTrackedSections.forEach((sec) => sec.classList.add("is-in-viewport"));
+      }
+
+      /* Pre-rendered Offscreen Glow Sprite (replaces CPU-bound ctx.shadowBlur — 100x faster on mobile!) */
+      const ambientCanvas = document.getElementById("ambientCanvas");
+      const ambientCtx = ambientCanvas ? ambientCanvas.getContext("2d", { alpha: true }) : null;
+      let ambientRafId = null;
+      let ambientRunning = false;
+      let ambientLastDraw = 0;
+      let particles = [];
+
+      const glowSprite = document.createElement("canvas");
+      glowSprite.width = 32;
+      glowSprite.height = 32;
+      const gCtx = glowSprite.getContext("2d");
+      if (gCtx) {
+        const grad = gCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        grad.addColorStop(0, "rgba(235, 222, 202, 1)");
+        grad.addColorStop(0.35, "rgba(231, 216, 195, 0.55)");
+        grad.addColorStop(1, "rgba(231, 216, 195, 0)");
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, 32, 32);
+      }
+
+      function initAmbientParticles(count) {
+        particles = [];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: 7 + Math.random() * 10,
+            speedY: 0.42 + Math.random() * 0.58,
+            ampX: 7 + Math.random() * 12,
+            freq: 0.0005 + Math.random() * 0.0007,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.20 + Math.random() * 0.28
+          });
+        }
+      }
+
+      function resizeAmbientCanvas() {
+        if (!ambientCanvas) return;
+        /* Soft glowing motes look identical at 1x resolution and cut mobile pixel fill-rate by 4x-9x */
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ambientCanvas.width = w;
+        ambientCanvas.height = h;
+        if (!particles.length) {
+          initAmbientParticles(isCoarsePointer && isCoarsePointer.matches ? 12 : 18);
+        }
+      }
+
+      function shouldRunAmbient() {
+        if (!ambientCtx) return false;
+        if (isCoarsePointer && isCoarsePointer.matches) return false;
+        if (prefersReducedMotion && prefersReducedMotion.matches) return false;
+        if (document.hidden) return false;
+        if (document.body.classList.contains("envelope-locked")) return false;
+        if (document.body.classList.contains("edit-mode")) return false;
+        return true;
+      }
+
+      function renderAmbientFrame(ts) {
+        if (!shouldRunAmbient()) {
+          ambientRunning = false;
+          ambientRafId = null;
+          ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+          return;
+        }
+        ambientRafId = window.requestAnimationFrame(renderAmbientFrame);
+        /* Cap ambient dust to ~30fps so touch scrolling & CSS animations keep full 60fps headroom */
+        if (ts - ambientLastDraw < 32) return;
+        ambientLastDraw = ts;
+
+        const w = ambientCanvas.width;
+        const h = ambientCanvas.height;
+        ambientCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speedY;
+          if (p.y > h + 14) {
+            p.y = -14;
+            p.x = Math.random() * w;
+          }
+          const drawX = p.x + Math.sin(ts * p.freq + p.phase) * p.ampX;
+          ambientCtx.globalAlpha = p.alpha;
+          ambientCtx.drawImage(glowSprite, drawX - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+        ambientCtx.globalAlpha = 1;
+      }
+
+      function syncAmbientState() {
+        if (shouldRunAmbient()) {
+          if (!ambientRunning) {
+            ambientRunning = true;
+            ambientLastDraw = 0;
+            ambientRafId = window.requestAnimationFrame(renderAmbientFrame);
+          }
+        } else {
+          if (ambientRafId) {
+            window.cancelAnimationFrame(ambientRafId);
+            ambientRafId = null;
+          }
+          ambientRunning = false;
+          if (ambientCtx) {
+            ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+          }
+        }
+      }
+
+      if (ambientCanvas && ambientCtx) {
+        resizeAmbientCanvas();
+        window.addEventListener("resize", resizeAmbientCanvas, { passive: true });
+        document.addEventListener("visibilitychange", syncAmbientState);
+        if (prefersReducedMotion && typeof prefersReducedMotion.addEventListener === "function") {
+          prefersReducedMotion.addEventListener("change", syncAmbientState);
+        }
+      }
+
+      /* Subtle Scroll Parallax (Desktop fine pointer only; disabled on touch mobile & fixed Just Married frame) */
+      const parallaxTargets = Array.from(
+        document.querySelectorAll(".hero-photo-slot, .letter-bg-slot, .rsvp-bg-slot")
+      );
+      parallaxTargets.forEach((el) => el.classList.add("parallax-layer"));
+
+      let parallaxTicking = false;
+      function updateParallax() {
+        parallaxTicking = false;
+        const disabled =
+          (isCoarsePointer && isCoarsePointer.matches) ||
+          (prefersReducedMotion && prefersReducedMotion.matches) ||
+          document.body.classList.contains("edit-mode") ||
+          document.body.classList.contains("envelope-locked");
+
+        if (disabled) {
+          return;
+        }
+
+        const vh = window.innerHeight || 800;
+        parallaxTargets.forEach((el) => {
+          const parent = el.parentElement;
+          if (!parent) return;
+          const rect = parent.getBoundingClientRect();
+          if (rect.bottom < -60 || rect.top > vh + 60) return;
+          const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const shift = Math.max(-14, Math.min(14, centerOffset * 22));
+          el.style.setProperty("--parallax-y", shift.toFixed(2) + "px");
+        });
+      }
+
+      if (!(isCoarsePointer && isCoarsePointer.matches)) {
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!parallaxTicking) {
+              parallaxTicking = true;
+              window.requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      /* Watch envelope unlock & edit-mode toggles cleanly */
+      const bodyClassObserver = new MutationObserver(() => {
+        syncAmbientState();
+        updateParallax();
+      });
+      bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      syncAmbientState();
+    })();
+  </script>
+</body>
+</html>
