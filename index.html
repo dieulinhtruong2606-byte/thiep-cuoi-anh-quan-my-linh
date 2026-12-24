@@ -48,9 +48,10 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #3D1219 0%, #24090D 60%, #170407 100%);
+      background-color: #F3ECE2;
       color: var(--color-burgundy-dark);
       font-family: var(--font-sans);
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -69,7 +70,19 @@
       background-color: var(--color-cream);
       overflow-x: hidden;
       touch-action: pan-y;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.15), 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    .invitation-app.is-auto-gliding {
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    @media (min-width: 500px) {
+      body {
+        background: radial-gradient(circle at top, #3D1219 0%, #24090D 60%, #170407 100%);
+      }
+      .invitation-app {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15), 0 24px 70px rgba(0, 0, 0, 0.55);
+      }
     }
 
     /* Fine Art Paper Grain Overlay (lightweight CSS warmth — zero SVG feTurbulence / mix-blend-mode GPU cost) */
@@ -496,8 +509,13 @@
     .music-toggle-btn:hover {
       transform: scale(1.06);
     }
-    .music-toggle-btn.is-playing svg {
-      animation: spinSlow 4.5s linear infinite;
+    @media (hover: hover) and (pointer: fine) {
+      .music-toggle-btn.is-playing svg {
+        animation: spinSlow 4.5s linear infinite;
+      }
+    }
+    .music-toggle-btn.is-playing {
+      border-color: var(--color-beige-warm);
     }
     .music-toggle-btn .music-slash {
       position: absolute;
@@ -1000,12 +1018,12 @@
       opacity: 1;
       transform: translateY(0);
     }
-    .hero-scroll-cue svg {
+    .screen-hero.is-revealed.is-in-viewport .hero-scroll-cue svg {
       animation: chevronBob 2.2s ease-in-out infinite;
     }
     @keyframes chevronBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 5px, 0); }
     }
 
     /* =========================================================
@@ -1058,9 +1076,8 @@
       text-align: center;
       color: var(--color-burgundy-dark);
       box-shadow:
-        0 24px 60px rgba(15, 3, 6, 0.52),
-        inset 0 0 0 1px rgba(198, 183, 162, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        0 10px 26px rgba(24, 6, 10, 0.28),
+        inset 0 0 0 1px rgba(198, 183, 162, 0.35);
       overflow: hidden;
     }
 
@@ -1084,38 +1101,38 @@
 
     .letter-paper-card.reveal-up {
       opacity: 0;
-      transform: scale(0.97) translateY(22px);
-      transition: opacity 1.1s var(--ease-lux), transform 1.1s var(--ease-lux);
+      transform: translate3d(0, 20px, 0) scale(0.98);
+      transition: opacity 1.05s var(--ease-lux), transform 1.05s var(--ease-lux);
     }
     .letter-paper-card.reveal-up.is-visible {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .letter-heading,
     .letter-body,
     .letter-signatures {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1.0s var(--ease-lux), transform 1.0s var(--ease-lux);
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.95s var(--ease-lux), transform 0.95s var(--ease-lux);
     }
     .letter-paper-card.is-visible .letter-heading {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       transition-delay: 0.14s;
     }
     .letter-paper-card.is-visible .letter-body {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       transition-delay: 0.24s;
     }
     .letter-paper-card.is-typed .letter-signatures {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       transition-delay: 0.05s;
     }
     .tw-char {
       opacity: 0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.34s ease;
     }
     .tw-char.is-shown {
       opacity: 1;
@@ -1412,15 +1429,14 @@
     .family-role,
     .family-parent {
       opacity: 0;
-      will-change: transform, opacity;
     }
     .family-col:first-child .family-role,
     .family-col:first-child .family-parent {
-      transform: translateX(-38px);
+      transform: translate3d(-34px, 0, 0);
     }
     .family-col:last-child .family-role,
     .family-col:last-child .family-parent {
-      transform: translateX(38px);
+      transform: translate3d(34px, 0, 0);
     }
     .family-role {
       font-family: var(--font-sans);
@@ -1430,7 +1446,7 @@
       text-transform: uppercase;
       color: var(--color-burgundy-dark);
       margin-bottom: 0.9cqw;
-      transition: opacity 1.45s var(--ease-lux) 0.25s, transform 1.45s var(--ease-lux) 0.25s;
+      transition: opacity 1.35s var(--ease-lux) 0.25s, transform 1.35s var(--ease-lux) 0.25s;
     }
     .family-parent {
       font-family: var(--font-sans);
@@ -1439,7 +1455,7 @@
       line-height: 1.52;
       white-space: nowrap;
       color: var(--color-burgundy-mid);
-      transition: opacity 1.45s var(--ease-lux) 0.95s, transform 1.45s var(--ease-lux) 0.95s;
+      transition: opacity 1.35s var(--ease-lux) 0.95s, transform 1.35s var(--ease-lux) 0.95s;
     }
     .family-col .family-parent:nth-of-type(3) {
       transition-delay: 1.65s;
@@ -1447,7 +1463,7 @@
     .inv-arch-content.is-visible .families-grid .family-role,
     .inv-arch-content.is-visible .families-grid .family-parent {
       opacity: 1;
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
     .inv-arch-content.is-visible .families-vline {
       opacity: 1;
@@ -1674,7 +1690,9 @@
     }
     .inv-arch-content.is-visible .map-btn {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+    }
+    .screen-invitation.is-in-viewport .inv-arch-content.is-visible .map-btn {
       animation: mapBtnWiggle 3.1s ease-in-out 8.9s infinite;
     }
     .map-btn:hover {
@@ -2018,12 +2036,12 @@
     }
     .cal-wreath-content.reveal-up {
       opacity: 0;
-      transform: translateX(24px);
-      transition: opacity 1.45s var(--ease-lux), transform 1.45s var(--ease-lux);
+      transform: translate3d(22px, 0, 0);
+      transition: opacity 1.35s var(--ease-lux), transform 1.35s var(--ease-lux);
     }
     .cal-wreath-content.reveal-up.is-visible {
       opacity: 1;
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .cal-script-kicker {
@@ -2112,6 +2130,8 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
+    }
+    .screen-calendar.is-in-viewport .cal-heart-sketch {
       animation: heartbeat 1.45s ease-in-out infinite;
     }
     .cal-heart-sketch svg {
@@ -3621,6 +3641,7 @@
         if (isEnvelopeOpened) return;
         isEnvelopeOpened = true;
         tryPlayMusic();
+        predecodeImagesSequentially();
         screenEnvelope.classList.add("is-opening");
         // 1) As flaps swing open, dissolve in "Thank you / FOR CELEBRATING WITH US" letter-by-letter
         setTimeout(() => {
@@ -3644,22 +3665,84 @@
         }, 7650);
       }
 
+      /* Background sequential image pre-decoder so scrolling NEVER stalls waiting for lazy WebP decode */
+      let predecodeStarted = false;
+      function predecodeImagesSequentially() {
+        if (predecodeStarted) return;
+        predecodeStarted = true;
+        const lazyImgs = Array.from(document.querySelectorAll('img[loading="lazy"]'));
+        let i = 0;
+        function decodeNext() {
+          if (i >= lazyImgs.length) return;
+          const img = lazyImgs[i++];
+          img.loading = "eager";
+          const finish = () => setTimeout(decodeNext, 70);
+          if (typeof img.decode === "function") {
+            img.decode().then(finish).catch(finish);
+          } else {
+            finish();
+          }
+        }
+        setTimeout(decodeNext, 400);
+      }
+
       /* =====================================================
-         1B. GENTLE CONTINUOUS AUTO-SCROLL (TOP TO BOTTOM)
+         1B. ULTRA-SMOOTH GPU SUB-PIXEL AUTO-SCROLL (60/120FPS)
+         Uses pure GPU translate3d glide during auto-scroll (zero integer-pixel
+         window.scrollTo judder!) and seamlessly hands off to native window.scrollTo
+         on the exact same pixel when the user touches, wheels, or pauses.
          ===================================================== */
+      const invitationApp = document.querySelector(".invitation-app");
       const autoScrollBtn = document.getElementById("autoScrollBtn");
       let isAutoScrolling = false;
       let autoScrollRaf = null;
+      let autoScrollStartTs = null;
       let autoScrollLastTs = null;
+      let lastSweepTs = 0;
+      let anchorScrollY = 0;
       let virtualScrollY = 0;
-      let lastAppliedScrollY = -1;
       let cachedMaxScroll = 0;
-      const AUTO_SCROLL_PX_PER_SEC = 38;
+      let cachedRevealMetrics = [];
+      let cachedViewportMetrics = [];
+      const AUTO_SCROLL_PX_PER_SEC = 42;
 
-      function refreshMaxScroll() {
-        cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      function getLayoutTopRelativeToApp(el) {
+        let top = 0;
+        let cur = el;
+        while (cur && cur !== invitationApp && cur !== document.body) {
+          top += cur.offsetTop || 0;
+          cur = cur.offsetParent;
+        }
+        return top;
       }
-      window.addEventListener("resize", refreshMaxScroll, { passive: true });
+
+      function refreshScrollMetrics() {
+        const appH = invitationApp ? invitationApp.offsetHeight : document.documentElement.scrollHeight;
+        cachedMaxScroll = Math.max(0, appH - window.innerHeight);
+        const allReveals = Array.from(revealEls);
+        if (countdownEnvStage && !allReveals.includes(countdownEnvStage)) {
+          allReveals.push(countdownEnvStage);
+        }
+        cachedRevealMetrics = allReveals.map((el) => ({
+          el,
+          top: getLayoutTopRelativeToApp(el),
+          height: el.offsetHeight || 100
+        }));
+        const vpSecs = Array.from(
+          document.querySelectorAll("#screenHero, #screenCountdown, #screenInvitation, #screenJustMarried, #screenCalendar, #screenAlbum")
+        );
+        cachedViewportMetrics = vpSecs.map((el) => ({
+          el,
+          top: getLayoutTopRelativeToApp(el),
+          height: el.offsetHeight || 400
+        }));
+      }
+      window.addEventListener("resize", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("orientationchange", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
 
       function updateAutoScrollBtnUI() {
         if (autoScrollBtn) {
@@ -3667,13 +3750,48 @@
         }
       }
 
+      function syncRevealsAtVirtualY(y) {
+        const vh = window.innerHeight || 800;
+        for (let i = 0; i < cachedRevealMetrics.length; i++) {
+          const m = cachedRevealMetrics[i];
+          if (m.el.classList.contains("is-visible")) continue;
+          const vTop = m.top - y;
+          const vBottom = vTop + m.height;
+          if (vTop < vh * 0.85 && vBottom > vh * 0.12) {
+            activateRevealTarget(m.el);
+          }
+        }
+        for (let i = 0; i < cachedViewportMetrics.length; i++) {
+          const m = cachedViewportMetrics[i];
+          const vTop = m.top - y;
+          const vBottom = vTop + m.height;
+          const inVp = vTop < vh + 120 && vBottom > -120;
+          const hadVp = m.el.classList.contains("is-in-viewport");
+          if (inVp !== hadVp) {
+            m.el.classList.toggle("is-in-viewport", inVp);
+            if (inVp && m.el.id === "screenCountdown") {
+              tickCountdown(true);
+            }
+          }
+        }
+      }
+
       function stopAutoScroll() {
+        if (!isAutoScrolling && !autoScrollRaf) return;
+        const finalY = Math.max(0, Math.min(cachedMaxScroll, Math.round(virtualScrollY)));
         isAutoScrolling = false;
+        autoScrollStartTs = null;
         autoScrollLastTs = null;
-        lastAppliedScrollY = -1;
         if (autoScrollRaf) {
           window.cancelAnimationFrame(autoScrollRaf);
           autoScrollRaf = null;
+        }
+        if (invitationApp) {
+          invitationApp.classList.remove("is-auto-gliding");
+          invitationApp.style.transform = "";
+        }
+        if (Math.abs(window.scrollY - finalY) >= 1) {
+          window.scrollTo(0, finalY);
         }
         updateAutoScrollBtnUI();
       }
@@ -3689,48 +3807,55 @@
           return;
         }
         if (autoScrollLastTs === null) {
+          autoScrollStartTs = ts;
           autoScrollLastTs = ts;
-          virtualScrollY = window.scrollY;
-          lastAppliedScrollY = Math.round(virtualScrollY);
-          refreshMaxScroll();
+          lastSweepTs = ts;
         }
-        const dt = Math.min(48, Math.max(0, ts - autoScrollLastTs));
+        const dt = Math.min(34, Math.max(0, ts - autoScrollLastTs));
         autoScrollLastTs = ts;
 
-        if (virtualScrollY >= cachedMaxScroll - 2) {
-          refreshMaxScroll();
-          if (virtualScrollY >= cachedMaxScroll - 2) {
-            stopAutoScroll();
-            return;
-          }
+        if (virtualScrollY >= cachedMaxScroll - 1) {
+          stopAutoScroll();
+          return;
         }
 
-        virtualScrollY = Math.min(cachedMaxScroll, virtualScrollY + (AUTO_SCROLL_PX_PER_SEC * dt) / 1000);
-        const targetY = Math.floor(virtualScrollY);
-        if (targetY !== lastAppliedScrollY) {
-          lastAppliedScrollY = targetY;
-          window.scrollTo(0, targetY);
+        const ramp = Math.min(1, (ts - autoScrollStartTs) / 550);
+        const speed = AUTO_SCROLL_PX_PER_SEC * (0.28 + 0.72 * ramp);
+        virtualScrollY = Math.min(cachedMaxScroll, virtualScrollY + (speed * dt) / 1000);
+
+        if (invitationApp) {
+          const glideOffset = virtualScrollY - anchorScrollY;
+          invitationApp.style.transform = "translate3d(0, " + (-glideOffset).toFixed(2) + "px, 0)";
         }
+
+        if (ts - lastSweepTs >= 220) {
+          lastSweepTs = ts;
+          syncRevealsAtVirtualY(virtualScrollY);
+        }
+
         autoScrollRaf = window.requestAnimationFrame(autoScrollStep);
       }
 
       function startAutoScroll() {
         if (
           isAutoScrolling ||
+          !invitationApp ||
           document.body.classList.contains("envelope-locked") ||
           document.body.classList.contains("edit-mode") ||
           (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         ) {
           return;
         }
-        refreshMaxScroll();
+        refreshScrollMetrics();
         if (window.scrollY >= cachedMaxScroll - 4) {
           window.scrollTo(0, 0);
         }
+        anchorScrollY = window.scrollY;
+        virtualScrollY = anchorScrollY;
         isAutoScrolling = true;
+        autoScrollStartTs = null;
         autoScrollLastTs = null;
-        virtualScrollY = window.scrollY;
-        lastAppliedScrollY = Math.floor(virtualScrollY);
+        invitationApp.classList.add("is-auto-gliding");
         updateAutoScrollBtnUI();
         autoScrollRaf = window.requestAnimationFrame(autoScrollStep);
       }
@@ -3746,12 +3871,27 @@
         });
       }
 
-      /* Pause cleanly when user manually interacts or fills form */
-      ["wheel", "touchstart"].forEach((evt) => {
-        window.addEventListener(evt, () => {
-          if (isAutoScrolling) stopAutoScroll();
-        }, { passive: true });
-      });
+      /* Pause & hand off seamlessly to native scroll on any manual touch/wheel/click */
+      window.addEventListener("wheel", () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("touchstart", (e) => {
+        if (!isAutoScrolling) return;
+        if (e.target && e.target.closest("#autoScrollBtn, #musicToggleBtn")) return;
+        stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("pointerdown", (e) => {
+        if (!isAutoScrolling || e.pointerType === "touch") return;
+        if (e.target && e.target.closest("#autoScrollBtn, #musicToggleBtn")) return;
+        stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("scroll", () => {
+        if (isAutoScrolling && Math.abs(window.scrollY - anchorScrollY) > 8) {
+          /* User dragged native scrollbar directly: release GPU transform and respect native scrollY */
+          virtualScrollY = window.scrollY;
+          stopAutoScroll();
+        }
+      }, { passive: true });
       window.addEventListener("keydown", (e) => {
         if (isAutoScrolling && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
           stopAutoScroll();
@@ -3797,23 +3937,25 @@
         el.textContent = "";
         const spans = [];
         const frag = document.createDocumentFragment();
-        for (let i = 0; i < rawText.length; i++) {
+        /* Word-by-word spans cut DOM nodes & scroll-time style recalcs by 4.5x while preserving Vietnamese kerning */
+        const words = rawText.split(" ");
+        for (let i = 0; i < words.length; i++) {
+          if (i > 0) frag.appendChild(document.createTextNode(" "));
           const span = document.createElement("span");
           span.className = "tw-char";
-          span.textContent = rawText[i];
+          span.textContent = words[i];
           frag.appendChild(span);
           spans.push(span);
         }
-        const caret = null;
         el.appendChild(frag);
-        return { el, spans, caret, started: false };
+        return { el, spans, caret: null, started: false };
       }
 
       function runTypewriter(state, opts) {
         if (!state || state.started) return;
         state.started = true;
         const { spans, caret } = state;
-        const { charMs, spaceMs, punctMs, startDelay, onDone } = opts;
+        const { wordMs, punctMs, startDelay, onDone } = opts;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !spans.length) {
           spans.forEach((s) => s.classList.add("is-shown"));
           if (caret) caret.classList.add("is-done");
@@ -3825,8 +3967,9 @@
         let t = startDelay;
         for (let i = 0; i < spans.length; i++) {
           schedule[i] = t;
-          const ch = spans[i].textContent;
-          t += ch === "." || ch === "," || ch === "–" ? punctMs : ch === " " ? spaceMs : charMs;
+          const txt = spans[i].textContent;
+          const lastCh = txt.charAt(txt.length - 1);
+          t += lastCh === "." || lastCh === "," || lastCh === "–" || lastCh === "!" ? punctMs : wordMs;
         }
         let idx = 0;
         let startTs = null;
@@ -3856,27 +3999,24 @@
         if (target === countdownEnvStage) {
           countdownEnvStage.classList.add("is-open");
           runTypewriter(countdownTypeState, {
-            charMs: 32,
-            spaceMs: 18,
-            punctMs: 55,
-            startDelay: 2800
+            wordMs: 115,
+            punctMs: 150,
+            startDelay: 2550
           });
         }
         if (target === letterCard) {
           runTypewriter(letterTypeState, {
-            charMs: 22,
-            spaceMs: 14,
-            punctMs: 70,
-            startDelay: 220,
+            wordMs: 68,
+            punctMs: 165,
+            startDelay: 200,
             onDone: () => letterCard.classList.add("is-typed")
           });
         }
         if (target === albumHeader) {
           runTypewriter(galleryTypeState, {
-            charMs: 26,
-            spaceMs: 16,
-            punctMs: 75,
-            startDelay: 240
+            wordMs: 74,
+            punctMs: 175,
+            startDelay: 220
           });
         }
       }
@@ -3915,13 +4055,18 @@
       const cdSecs = document.getElementById("cdSecs");
       const cdStatus = document.getElementById("countdownStatusMsg");
       const targetTime = new Date(WEDDING_TARGET_ISO).getTime();
+      const cdSecEl = document.getElementById("screenCountdown");
       let lastRenderedSec = null;
 
       function pad2(num) {
         return String(num).padStart(2, "0");
       }
 
-      function tickCountdown() {
+      function tickCountdown(force) {
+        /* Avoid unnecessary DOM text mutations when #screenCountdown is offscreen */
+        if (!force && lastRenderedSec !== null && cdSecEl && !cdSecEl.classList.contains("is-in-viewport")) {
+          return;
+        }
         const diff = targetTime - Date.now();
         if (diff <= 0) {
           cdDays.textContent = "00";
@@ -3940,15 +4085,14 @@
         cdMins.textContent = pad2(mins);
         const secStr = pad2(secs);
         cdSecs.textContent = secStr;
-        const cdSecEl = document.getElementById("screenCountdown");
-        if (lastRenderedSec !== null && lastRenderedSec !== secStr && (!cdSecEl || cdSecEl.classList.contains("is-in-viewport"))) {
+        if (!force && lastRenderedSec !== null && lastRenderedSec !== secStr) {
           cdSecs.classList.remove("is-ticking");
           window.requestAnimationFrame(() => cdSecs.classList.add("is-ticking"));
         }
         lastRenderedSec = secStr;
       }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
+      tickCountdown(true);
+      setInterval(() => tickCountdown(false), 1000);
 
       /* =====================================================
          4. 2-TIER CONCEPT MARQUEE GALLERY & LIGHTBOX
@@ -4478,15 +4622,18 @@
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
       const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)");
 
-      /* Pause offscreen infinite animations (Hero Ken Burns, Just Married, 2-Tier Marquee, Countdown) */
+      /* Pause ALL offscreen infinite animations (Hero cue, Countdown, Invitation map wiggle, Just Married, Calendar heartbeat, 2-Tier Marquee) */
       const viewportTrackedSections = document.querySelectorAll(
-        "#screenHero, #screenCountdown, #screenJustMarried, #screenAlbum"
+        "#screenHero, #screenCountdown, #screenInvitation, #screenJustMarried, #screenCalendar, #screenAlbum"
       );
       if ("IntersectionObserver" in window && viewportTrackedSections.length) {
         const vpObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               entry.target.classList.toggle("is-in-viewport", entry.isIntersecting);
+              if (entry.isIntersecting && entry.target.id === "screenCountdown") {
+                tickCountdown(true);
+              }
             });
           },
           { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
